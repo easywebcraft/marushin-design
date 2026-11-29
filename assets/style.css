@@ -2087,6 +2087,13 @@ html.rc-side .rc-off .rc-closed{display:inline-block;margin-top:10px}
 .rc-qn{flex:none;font-family:var(--serif);font-size:15px;color:var(--teal-d)}
 .rc-qa p{font-size:14.5px;line-height:1.9}
 .rc-iv{background:var(--pale2)}
+/* 質問が5つで2列の右が空くので、そこに応募への案内を置く（2026-11-29） */
+.rc-iv-cta{display:flex;flex-direction:column;justify-content:center;padding:28px 30px;background:var(--navy);border-top:3px solid var(--teal);border-radius:4px;color:#fff}
+.rc-iv-cta-h{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.5}
+.rc-iv-cta p+p{margin-top:8px;font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.85)}
+.rc-iv-cta-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.rc-iv-cta-q{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+@media (max-width:600px){.rc-iv-cta{padding:22px 18px}.rc-iv-cta-h{font-size:18px}.rc-iv-cta-btns .btn{width:100%}}
 @media (max-width:1000px){.rc-iv-top{grid-template-columns:1fr}.rc-iv-top img{min-height:0;aspect-ratio:16/9;height:auto}.rc-iv-top figcaption{padding:28px 24px}.rc-qas{grid-template-columns:1fr}}
 @media (max-width:600px){.rc-qas>.rc-qa{padding:18px}.rc-qa h3{font-size:16.5px}}
 /* 一言を写真の上に重ねる（2026-11-27 松本さん）。紺の面をやめ、写真の下側だけ暗くして白い文字を読みやすく */

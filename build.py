@@ -1431,7 +1431,11 @@ def page_recruit():
 <figcaption><blockquote class="rc-quote"><p><span>やっと</span><br><span>自分に合った仕事を</span><br><span>見つけることができた</span></p></blockquote>
 <p class="rc-who">解体作業員　29歳／入社3年目</p></figcaption>
 </figure>
-<ul class="rc-qas">{qa_html}</ul>
+<ul class="rc-qas">{qa_html}
+<li class="rc-iv-cta"><p class="rc-iv-cta-h">一緒に働く仲間を募集しています</p>
+<p>建築業界の経験がある方も、まったくの未経験の方も大歓迎です。</p>
+<div class="rc-iv-cta-btns"><a class="btn btn-white" href="#jobs">募集している仕事を見る<span aria-hidden="true">→</span></a>
+<a class="btn btn-white-line rc-iv-cta-q" href="contact.html?about=recruit">採用についてのお問い合わせ</a></div></li></ul>
 </div>
 </section>
 '''
