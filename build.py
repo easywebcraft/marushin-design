@@ -143,7 +143,7 @@ PH_IMG = {
     'flow.html': ('images/ph/flow.jpg', '62% 55%'),      # 工程表とヘルメット
     'outline.html': ('images/ph/outline.jpg', '72% 60%'),  # 打ち合わせの部屋
     'faq.html': ('images/ph/faq.jpg', '58% 55%'),        # はてなマーク
-    'jigyo.html': ('images/top/fv-1.jpg', '62% 50%'),    # 重機（トップの最初の写真）
+    'jigyo.html': ('images/top/fv-maru.jpg', '50% 22%'),    # 重機（トップの最初の写真。2026-11-29 丸信の名前入りに）
     'voice.html': ('images/ph/voice.jpg', '68% 58%'),    # 吹き出し
     'policy.html': ('images/ph/policy.jpg', '62% 60%'),  # 鍵を掛けたファイル
     'contact.html': ('images/ph/contact.jpg', '70% 42%'),  # 封筒とメモ
@@ -1427,7 +1427,7 @@ def page_recruit():
 <p class="cm-en" lang="en">INTERVIEW</p>
 <h2 class="t-ttl" id="h-rc-iv">社員インタビュー</h2>
 <figure class="rc-iv-top">
-<img src="images/top/fv-1.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+<img src="images/top/fv-maru.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
 <figcaption><blockquote class="rc-quote"><p><span>やっと</span><br><span>自分に合った仕事を</span><br><span>見つけることができた</span></p></blockquote>
 <p class="rc-who">解体作業員　29歳／入社3年目</p></figcaption>
 </figure>
