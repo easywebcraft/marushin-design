@@ -640,7 +640,7 @@ def page_index():
 <picture><source media="(max-width:767px)" srcset="images/top/fv-maru-sp.jpg"><img class="hero-img" src="images/top/fv-maru.jpg" alt="" width="1536" height="1024" fetchpriority="high"></picture>
 <i class="hero-sl" style="background-image:url(images/top/fv-house.jpg);background-position:52% 50%;animation-delay:5s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:11s"></i>
-<i class="hero-sl" style="background-image:url(images/top/fv-3.jpg);animation-delay:17s"></i>
+<i class="hero-sl" style="background-image:url(images/top/fv-3-maru.jpg);animation-delay:17s"></i>
 </div>
 <div class="hero-in">
 <p class="hero-label">解体から次の一歩へ</p>
@@ -1115,7 +1115,7 @@ def page_outline():
     jump = [('ol-prof', '会社概要'), ('ol-msg', '社長あいさつ'), ('ol-phil', '経営方針'), ('ol-lic', '許可・保有資格'), ('ol-area', '対応エリア'), ('ol-acc', '所在地')]
     jump_html = ''.join(f'<li><a href="#{i}">{t}{arw}</a></li>' for i, t in jump)
 
-    pics = [('images/top/fv-3.jpg', '50% 60%'), ('images/top/fv-2.jpg', '50% 55%'), ('images/top/staff.jpg', '50% 40%')]
+    pics = [('images/top/fv-3-maru.jpg', '50% 60%'), ('images/top/fv-2.jpg', '50% 55%'), ('images/top/staff.jpg', '50% 40%')]
     pics_html = ''.join(f'<li><img src="{src}" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="object-position:{pos}"></li>' for src, pos in pics)
 
     def lic(r):
