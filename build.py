@@ -247,6 +247,15 @@ EWL_BODY = '''<div class="ewl" id="ewl" aria-hidden="true">
 '''
 
 
+# 2026-12-01 丸信さん（灰﨑さん）「輪の演出は無くせないか」→ 外した（EWL_HEAD・EWL_BODY は戻すとき用に残す）。
+# js の印（ヘッダーを写真に重ねる合図）と、最初の画面の文字がふわっと出る動き（ewl-play）だけ残す
+TOP_HEAD = '''<script>
+(function(){var r=document.documentElement;r.classList.add('js');
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('ewl-play');})();
+</script>
+'''
+
+
 def href(f):
     """ページへのリンク先。トップは ./ にする（index.html だとトップに2つのアドレスができる）"""
     return './' if f == 'index.html' else f
@@ -348,8 +357,11 @@ def head(fname, title, desc):
 {ogimg}<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="images/icon/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&amp;text=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E4%B8%B8%E4%BF%A1&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
-{EWL_HEAD if fname == 'index.html' else ''}{'' if RELEASE else theme_head()}</head>'''
+{TOP_HEAD if fname == 'index.html' else ''}{'' if RELEASE else theme_head()}</head>'''
 
 
 def header(fname):
@@ -373,7 +385,7 @@ def header(fname):
     draft = '' if RELEASE else ('<div class="draft"><span>制作中のページです（確認用）</span>'
                                 '<a href="check.html">確認が必要なところの一覧</a></div>\n')
     return f'''<body>
-{EWL_BODY if fname == 'index.html' else ''}{SPRITE}
+{SPRITE}
 <a class="skip" href="#main">本文へ移動</a>
 {draft}<header class="hd{' hd-ovl' if fname == 'index.html' else ''}">
 <div class="hd-in">
@@ -430,8 +442,9 @@ def footer(fname):
 </footer>
 <div class="fixbar">
 <a class="btn btn-white-line" href="{TEL_HREF}">{ic("phone")}電話で相談</a>
-<a class="btn btn-teal" href="contact.html">{ic("mail")}お問い合わせ</a>
+<a class="btn btn-yl" href="contact.html">{ic("mail")}無料相談</a>
 </div>
+{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
 {'' if RELEASE else theme_body()}{script}
 </body>
 </html>
@@ -602,22 +615,22 @@ RewriteRule ^(index\\.php)?$ /? [R=301,L]
 def page_index():
     company, works, flow, voice, faq = load('company.json'), load('works.json'), load('flow.json'), load('voice.json'), load('faq.json')
     # 丸信の取り組み（2026-11-17 松本さんのデザイン案のとおり。文は今のサイトの3項目を言い換えたもの）
+    # 2026-12-01 丸信さん：「丸信のこだわり」をやめ、「丸信の姿勢　近隣にお住まいの方への配慮」を強調。文は丸信さんの原稿のまま
     cards = [
-        ('解体専門の会社に<br>直接相談', '地域に根付いた解体専門の会社です。下請業者への発注による中間マージンが発生しません。'),
-        # 2026-11-20 松本さん：前の②（着工前の挨拶）と③（完了後の挨拶）を1つにまとめ、3つ目を廃棄物の処理に
-        ('着工前から完了後まで<br>近隣に配慮', '着工前のご挨拶から完了後の確認まで、近隣の皆様に配慮します。万が一のトラブルにも速やかに対応いたします。'),
-        ('廃棄物の処理まで<br>責任を持って', '廃棄物は分別して適正に処分し、リサイクルを進めます。産業廃棄物収集運搬業の許可を{}で持っています。'),
+        ('工事前後のご挨拶', ['丸信では解体工事前のご近所様へのご挨拶とご説明はもちろん、工事後にもご挨拶に伺っています。',
+                       'これはご協力いただいて無事に工事が終わった感謝の気持ちをお伝えすると共に、「本当にご迷惑はなかったでしょうか？」と確認するためです。',
+                       'ご迷惑をおかけしていた場合は真摯に謝罪し、いただいたご意見を次の工事へと生かしていきます。']),
+        ('丁寧な作業', ['解体工事では、騒音や振動、ホコリの発生をゼロにすることはできません。',
+                    'それでも作業員一人ひとりができる限りの注意を払い、これらを最低限に抑えるよう努めています。',
+                    '乱暴な行動はせず、しっかり散水する。この基本に忠実に、常に丁寧な作業を心掛けています。']),
+        ('整理整頓と清掃', ['一日の作業終わりには廃棄物や道具等を見苦しくないよう整頓し、風で飛ぶような物は袋に詰めたり持ち帰ったりして、ご迷惑にならないようにしています。',
+                       'また、前面道路のゴミはすぐに片付け、土で汚した場合は水で洗浄しています。']),
     ]
-    sanpai = sanpai_prefs(company)
-    # 番号の右に絵（2026-11-20 松本さんにいただいた絵を images/top/cm-ic-1〜3.png に切り出し、白地を透明にしたもの）。
-    # 色は絵の形で切り抜いてサイトの色を流し込むので、色の切り替えにも合う
-    # 2026-11-20 松本さん：白いカード3枚。左上に小さい番号、上から絵・見出し・説明
-    # 2026-11-21 松本さん：絵の代わりに、絵を立体にしたような写真（images/top/cm-ph-1〜3.jpg・いただいた画像）をカードの上に
-    # （2026-11-21 夜に実際の写真の切り抜き images/top/cm-real-1〜3.jpg に替えたが、松本さん「前の案に戻して」で元に戻した）
+    # 写真は前の3枚（イメージ）をそのまま。丸信さんの写真が届いたら差し替える
     cards_html = ''.join(f'<li><span class="cm-ph"><img src="images/top/cm-ph-{n}.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async"></span>'
                          f'<div class="cm-bd"><span class="cm-n" aria-hidden="true">{n:02d}</span>'
-                         f'<h3>{t}</h3><p>{p.format("・".join(x.replace("県", "") for x in sanpai))}</p></div></li>'
-                         for n, (t, p) in enumerate(cards, 1))
+                         f'<h3>{t}</h3>' + ''.join(f'<p>{x}</p>' for x in ps) + '</div></li>'
+                         for n, (t, ps) in enumerate(cards, 1))
     works_html = ''.join(work_card(w) for w in works[:3])
     # 施工の流れ（2026-11-17 松本さんのデザイン案）：10段階を4つのまとまりで。中身は施工の流れのページ（data/flow.json）のとおり
     fl = [
@@ -637,36 +650,30 @@ def page_index():
     faq_html = ''.join(qa_html(it, n) for n, it in top_faq)
     return f'''<section class="hero">
 <div class="hero-ph">
-<picture><source media="(max-width:767px)" srcset="images/top/fv-maru-sp.jpg"><img class="hero-img" src="images/top/fv-maru.jpg" alt="" width="1536" height="1024" fetchpriority="high"></picture>
-<i class="hero-sl" style="background-image:url(images/top/fv-house.jpg);background-position:52% 50%;animation-delay:5s"></i>
-<i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:11s"></i>
-<i class="hero-sl" style="background-image:url(images/top/fv-3-maru.jpg);animation-delay:17s"></i>
+<img class="hero-img" src="images/top/fv-3-maru.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+<i class="hero-sl" style="background-image:url(images/top/fv-maru.jpg);animation-delay:5s"></i>
+<i class="hero-sl" style="background-image:url(images/top/fv-house.jpg);background-position:52% 50%;animation-delay:11s"></i>
+<i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:17s"></i>
+<i class="hero-sl" style="background-image:url(images/top/ai-c-estimate.jpg);animation-delay:23s"></i>
 </div>
 <div class="hero-in">
 <p class="hero-label">解体から次の一歩へ</p>
 <h1>建物の解体は<br><em>丸信へ</em></h1>
 <p class="hero-sub">春日井市を中心に、<span class="nw">愛知・岐阜・三重の解体工事を承ります。</span></p>
 <div class="hero-btns">
-<a class="btn btn-teal btn-lg" href="contact.html">{ic("mail")}無料相談</a>
-<a class="btn btn-ghost btn-lg" href="case.html">施工事例を見る{ic("chev")}</a>
+<a class="btn btn-yl btn-lg" href="contact.html">{ic("mail")}無料相談</a>
+<a class="btn btn-ghost btn-lg" href="recruit.html">採用情報を見る{ic("chev")}</a>
 </div>
 </div>
 <span class="hero-scroll" aria-hidden="true">scroll</span>
 </section>
 
-<section class="ab-band" aria-labelledby="h-about">
-<div class="wrap"><div class="ab-in">
-<h2 class="ab-ttl" id="h-about">対応する解体工事</h2>
-<ul class="au-kinds" aria-label="対応する工事">{kinds_list()}</ul>
-<p class="ab-more"><a class="tlink t-link" href="jigyo.html" aria-label="事業内容を詳しく見る">詳しく見る<svg class="t-arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div></div>
-</section>
-
-<section class="sec cm-sec has-wm" data-wm="COMMITMENT" aria-labelledby="h-torikumi">
+<section class="sec cm-sec has-wm" data-wm="STANCE" aria-labelledby="h-torikumi">
 <div class="wrap cm-cards">
 <div class="cm-head">
-<div><p class="cm-en" lang="en">OUR COMMITMENT</p>
-<h2 class="cm-ttl" id="h-torikumi">丸信のこだわり</h2></div>
+<div><p class="cm-en" lang="en">OUR STANCE</p>
+<p class="cm-lb">丸信の姿勢</p>
+<h2 class="cm-ttl" id="h-torikumi">近隣にお住まいの方への配慮</h2></div>
 </div>
 <ol class="cm">{cards_html}</ol>
 <p class="center cm-more"><a class="btn btn-navy cm-btn" href="about.html">丸信について詳しく見る{ic("chev")}</a></p>
@@ -731,12 +738,7 @@ def page_index():
 {ct_band()}
 
 <div class="rqs" id="rqs">
-<aside class="rq" id="rq" aria-label="従業員募集のお知らせ">
-<button class="rq-tab" type="button" aria-expanded="false" aria-controls="rq-pop"><span class="rq-tab-new">募集中</span><span class="rq-tab-en" lang="en">RECRUIT</span><span class="rq-tab-ja">採用情報</span></button>
-<div class="rq-pop" id="rq-pop">
-<a class="rq-in rq-card" href="recruit.html" aria-label="RECRUIT 従業員募集中 株式会社 丸信 採用情報を見る"><span class="rq-top" aria-hidden="true"><span class="rq-tk"><span>{"<span>RECRUIT</span>" * 8}</span></span><span class="rq-ttl">従業員募集中</span><span class="rq-co">株式会社 丸信</span></span><span class="rq-ph" aria-hidden="true"><img src="images/top/recruit-banner.jpg" alt="" width="1122" height="1402" loading="lazy" decoding="async"></span><span class="rq-go" aria-hidden="true">採用情報を見る<span class="rq-go-ar">→</span></span></a>
-</div>
-</aside>
+<a class="rqb" id="rqb" href="recruit.html"><span class="rqb-new">募集中</span><span class="rqb-ttl">従業員募集中</span><span class="rqb-go">採用情報はこちら<span aria-hidden="true">→</span></span></a>
 <aside class="rq rq-blog" id="rq-blog" aria-label="ブログのお知らせ">
 <button class="rq-tab" type="button" aria-expanded="false" aria-controls="rq-blog-pop"><span class="rq-tab-new">準備中</span><span class="rq-tab-en" lang="en">BLOG</span><span class="rq-tab-ja">ブログ</span></button>
 <div class="rq-pop" id="rq-blog-pop">

@@ -439,3 +439,20 @@
   if (!m || m.value || !/[?&]about=recruit\b/.test(location.search)) return;
   m.value = '【採用についてのお問い合わせ】\n';
 })();
+
+// ---- 左下の「無料相談」（2026-12-01 丸信さん「スクロールしても常に左下にいてほしい」）。
+// 最初の画面では隠し（最初の画面に大きな無料相談があるため）、画面の高さの半分ほど下へ進んだら出す。トップ以外も同じ ----
+(function () {
+  var b = document.getElementById('fcta');
+  if (!b) return;
+  var shown = null;
+  var check = function () {
+    var on = (window.scrollY || window.pageYOffset) > window.innerHeight * 0.5;
+    if (on === shown) return;
+    shown = on;
+    b.classList.toggle('is-wait', !on);
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
