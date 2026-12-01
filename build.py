@@ -441,7 +441,7 @@ def footer(fname):
 <a class="btn btn-white-line" href="{TEL_HREF}">{ic("phone")}電話で相談</a>
 <a class="btn btn-teal" href="contact.html">{ic("mail")}無料相談</a>
 </div>
-{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
+{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html"><span class="fcta-ic">{ic("mail")}</span>無料相談</a>'}
 {'' if RELEASE else theme_body()}{script}
 </body>
 </html>

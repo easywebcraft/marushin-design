@@ -2235,3 +2235,13 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .rqb:hover .rqb-go span{animation:none;transform:translateX(3px)}
 .rqs.is-wait .rqb-new::after,.rqs.is-wait .rqb-go span{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rqb-new::after{display:none}.rqb-go span{animation:none}}
+
+/* 2026-12-02 左下の「無料相談」を今のサイトになじませる（松本さん「おすすめで」＝案A＋B）
+   B：黄色を少しくすんだ山吹色（重機の塗装に近い）に。金色の枠は外し、影は紺寄り
+   A：左端に紺の丸＋白いメールの絵。すぐ上の「従業員募集中」の札（紺地にオレンジの丸）と対に見えるように */
+.fcta.btn-yl{background:#E2B135!important;border:0!important;color:var(--navy)!important;padding:8px 30px 8px 8px;gap:14px;
+  box-shadow:0 8px 22px rgba(20,32,46,.30),inset 0 -2px 0 rgba(20,32,46,.12)}
+.fcta.btn-yl:hover{background:#EBBE4A!important;color:var(--navy)!important}
+.fcta.btn-yl{width:250px;justify-content:flex-start}   /* 上の札と同じ幅にそろえる */
+.fcta-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy)}
+.fcta.btn-yl .fcta-ic .ic{width:20px;height:20px;color:#fff!important}
