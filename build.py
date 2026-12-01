@@ -648,7 +648,7 @@ def page_index():
     return f'''<section class="hero">
 <div class="hero-ph">
 <img class="hero-img" src="images/top/fv-3-maru-yoko.jpg?v=3" alt="" width="1536" height="1024" fetchpriority="high">
-<i class="hero-sl" style="background-image:url(images/top/fv-site.jpg);animation-delay:5s"></i>
+<i class="hero-sl" style="background-image:url(images/top/fv-site.jpg?v=2);animation-delay:5s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-interior.jpg);animation-delay:11s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:17s"></i>
 <i class="hero-sl" style="background-image:url(images/top/ai-c-estimate.jpg);animation-delay:23s"></i>
