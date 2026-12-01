@@ -2251,15 +2251,8 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .fcta.btn-yl{padding-right:14px}
 .fcta-tx{flex:1;text-align:center;font-size:21px;letter-spacing:.12em}
 
-/* 2026-12-02 最初の画面のボタン：派手にせず目立たせる（松本さん「おすすめで」＝案A＋D）
-   A：「無料相談」だけ重機と同じオレンジの面に白い字（白い字が読める濃さに少し深めたオレンジ）
-   D：「採用情報を見る」は今のまま。触れたとき（スマホは押したとき）にオレンジの面が左から満ちる */
-.hero-btns .btn.btn-teal{background:#D8640C!important;border-color:#D8640C!important;color:#fff!important;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.hero-btns .btn.btn-teal .ic{color:#fff!important}
-.hero-btns .btn.btn-teal:hover,.hero-btns .btn.btn-teal:focus-visible{background:#E8721A!important;border-color:#E8721A!important;transform:translateY(-2px)}
-.hero-btns .btn.btn-ghost{background:linear-gradient(var(--btn-org),var(--btn-org)) left center/0% 100% no-repeat,var(--btn-blk)!important;
-  transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s}
-.hero-btns .btn.btn-ghost:hover,.hero-btns .btn.btn-ghost:focus-visible,.hero-btns .btn.btn-ghost:active{background-size:100% 100%,auto!important;color:var(--btn-blk)!important}
-.hero-btns .btn.btn-ghost .ic{transition:color .25s}
-.hero-btns .btn.btn-ghost:hover .ic,.hero-btns .btn.btn-ghost:focus-visible .ic,.hero-btns .btn.btn-ghost:active .ic{color:var(--btn-blk)!important}
-@media (prefers-reduced-motion:reduce){.hero-btns .btn.btn-ghost,.hero-btns .btn.btn-ghost .ic{transition:none}}
+/* 2026-12-02 最初の画面のボタン：派手にせず目立たせる。案A＋D（オレンジの面・左から満ちる）は却下→案B
+   B：2つとも黒の面を少し透かしてぼかす（すりガラス風）。オレンジの枠は残す。触れると黒が少し濃くなる */
+.hero-btns .btn,.hero-btns .btn-teal{background:rgba(22,24,27,.48)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero-btns .btn:hover,.hero-btns .btn:focus-visible{background:rgba(22,24,27,.72)!important}
