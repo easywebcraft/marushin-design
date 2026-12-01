@@ -263,6 +263,9 @@ def href(f):
 
 # ---- 色の切り替え（確認用だけ。2026-11-20 松本さん「ボタンでお客様に切り替えてもらい、好みの色を選んでもらいたい」）----
 # 主に使う色（--navy＝濃い色、--teal 系＝差し色、--pale 系＝薄い地の色）だけを入れ替える。公開用には入らない。
+# 2026-12-02 松本さん「この機能は表示しないで」→ 確認用でも「色・表示を選ぶ」を出さない（前に選んだ色も効かせず、既定の濃紺×金茶に）。戻すときは True に
+SHOW_THEME = False
+
 THEMES = [
     # 先頭が既定の色（style.css の :root と同じ値・上書きなし）。2026-11-20 松本さん「濃紺×金茶をデフォルトに」で入れ替え
     ('gold', '濃紺×金茶（今の色）', '#142640', '#8E7034', {}),
@@ -358,7 +361,7 @@ def head(fname, title, desc):
 <link rel="icon" href="images/icon/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
-{TOP_HEAD if fname == 'index.html' else ''}{'' if RELEASE else theme_head()}</head>'''
+{TOP_HEAD if fname == 'index.html' else ''}{'' if (RELEASE or not SHOW_THEME) else theme_head()}</head>'''
 
 
 def header(fname):
@@ -442,7 +445,7 @@ def footer(fname):
 <a class="btn btn-teal" href="contact.html">{ic("mail")}無料相談</a>
 </div>
 {'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html"><span class="fcta-ic">{ic("mail")}</span><span class="fcta-tx">無料相談</span></a>'}
-{'' if RELEASE else theme_body()}{script}
+{'' if (RELEASE or not SHOW_THEME) else theme_body()}{script}
 </body>
 </html>
 '''
