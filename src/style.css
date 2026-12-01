@@ -2169,15 +2169,17 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 @keyframes heroSl5{0%{opacity:0;transform:scale(1.08)}3.33%{opacity:1}23.33%{opacity:1}26.67%{opacity:0;transform:none}100%{opacity:0}}
 .hero-img{object-position:66% 50%}   /* 1枚目：アームの社名が見える位置 */
 
-/* 黄色の「無料相談」：真っ黄色は避け、金茶に寄せた山吹色。字と絵は濃紺 */
+/* 黄色の「無料相談」：真っ黄色は避け、金茶に寄せた山吹色。字と絵は濃紺（2026-12-02 から使っていない。btn-yl を付ければ戻る） */
 :root{--yl:#F4C430;--yl-h:#FFD34D;--yl-ink:#14202E;--yl-bd:#C99A12}
 .btn-yl,.hero-btns .btn-yl,.fixbar .btn-yl{background:var(--yl)!important;color:var(--yl-ink)!important;border:2px solid var(--yl-bd)!important;text-shadow:none;font-weight:800}
 .btn-yl:hover,.hero-btns .btn-yl:hover,.fixbar .btn-yl:hover{background:var(--yl-h)!important;border-color:var(--yl-bd)!important;color:var(--yl-ink)!important}
 .btn-yl .ic,.hero-btns .btn-yl .ic,.fixbar .btn-yl .ic{color:var(--yl-ink)!important}
-/* ヘッダー右上の「お問い合わせ」も黄色にそろえる（松本さん） */
+/* 2026-12-02 松本さん「二つとも戻して」：無料相談（最初の画面・左下・スマホの帯）と右上のお問い合わせを、元の黒地にオレンジの枠（btn-teal）に戻した。
+   黄色に戻すときは build.py の btn-teal → btn-yl と、下の右上ボタンの3行の「/*」を外す
+( ヘッダー右上の「お問い合わせ」も黄色にそろえる（松本さん） )
 .hd-cta,html.js .hd-ovl:not(.is-solid) .hd-cta{background:var(--yl)!important;color:var(--yl-ink)!important;border:2px solid var(--yl-bd)!important;text-shadow:none}
 .hd-cta:hover{background:var(--yl-h)!important;border-color:var(--yl-bd)!important;color:var(--yl-ink)!important}
-.hd-cta .ic{color:var(--yl-ink)!important}
+.hd-cta .ic{color:var(--yl-ink)!important} */
 
 /* 最初の画面のボタンを大きく */
 .hero-btns{gap:16px;margin-top:32px}

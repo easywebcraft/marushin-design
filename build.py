@@ -439,9 +439,9 @@ def footer(fname):
 </footer>
 <div class="fixbar">
 <a class="btn btn-white-line" href="{TEL_HREF}">{ic("phone")}電話で相談</a>
-<a class="btn btn-yl" href="contact.html">{ic("mail")}無料相談</a>
+<a class="btn btn-teal" href="contact.html">{ic("mail")}無料相談</a>
 </div>
-{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
+{'' if fname == 'contact.html' else f'<a class="fcta btn btn-teal is-wait" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
 {'' if RELEASE else theme_body()}{script}
 </body>
 </html>
@@ -657,7 +657,7 @@ def page_index():
 <h1>建物の解体は<br><em>丸信へ</em></h1>
 <p class="hero-sub">春日井市を中心に、<span class="nw">愛知・岐阜・三重の解体工事を承ります。</span></p>
 <div class="hero-btns">
-<a class="btn btn-yl btn-lg" href="contact.html">{ic("mail")}無料相談</a>
+<a class="btn btn-teal btn-lg" href="contact.html">{ic("mail")}無料相談</a>
 <a class="btn btn-ghost btn-lg" href="recruit.html">採用情報を見る{ic("chev")}</a>
 </div>
 </div>
