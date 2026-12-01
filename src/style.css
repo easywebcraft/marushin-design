@@ -2221,3 +2221,15 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .cm-sec .cm p{margin-top:10px;font-size:15.5px;line-height:1.95;letter-spacing:.03em}
 .cm-sec .cm h3+p{margin-top:14px}
 @media (max-width:767px){.cm-lb{font-size:15px}.cm-sec .cm p{font-size:15px}}
+
+/* 2026-12-02 採用の札に控えめな動き（松本さん「派手な動きはいらないが少し目立つように」→案A＋C）
+   A：丸い「募集中」の周りにオレンジの輪がふわっと広がって消える（4秒に1回）
+   C：「採用情報はこちら →」の矢印が右へ小さく動いて戻る（輪と同じ4秒の周期で、輪のあとに） */
+.rqb-new{position:relative}
+.rqb-new::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--btn-org);opacity:0;pointer-events:none;animation:rqbRing 4s ease-out infinite}
+@keyframes rqbRing{0%{transform:scale(1);opacity:.85}45%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+.rqb-go span{display:inline-block;animation:rqbArrow 4s ease-in-out infinite}
+@keyframes rqbArrow{0%,50%{transform:none}62%{transform:translateX(5px)}74%{transform:none}82%{transform:translateX(3px)}90%,100%{transform:none}}
+.rqb:hover .rqb-go span{animation:none;transform:translateX(3px)}
+.rqs.is-wait .rqb-new::after,.rqs.is-wait .rqb-go span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.rqb-new::after{display:none}.rqb-go span{animation:none}}
