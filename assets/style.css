@@ -2165,7 +2165,7 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 /* 「会社名は横書きで丸ゴシック」は最初の写真のアームの文字のこと（松本さん）→ 写真 fv-3-maru-yoko.jpg で対応。ヘッダーの社名は明朝のまま */
 
 /* 最初の画面の写真を5枚に（1枚 6秒・全部で30秒で一巡） */
-/* 写真4枚：元の heroSl（24秒・1枚6秒）に戻した。5枚のときは 30s の heroSl5 */
+.hero-sl{animation-duration:30s;animation-name:heroSl5}   /* 写真5枚（30秒・1枚6秒）。2026-12-02 5枚目に fv-maru（社員インタビューの背景）を追加 */
 @keyframes heroSl5{0%{opacity:0;transform:scale(1.08)}3.33%{opacity:1}23.33%{opacity:1}26.67%{opacity:0;transform:none}100%{opacity:0}}
 .hero-img{object-position:66% 50%}   /* 1枚目：アームの社名が見える位置 */
 
