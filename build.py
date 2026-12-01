@@ -651,7 +651,6 @@ def page_index():
 <i class="hero-sl" style="background-image:url(images/top/fv-site.jpg?v=2);animation-delay:5s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-interior.jpg);animation-delay:11s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:17s"></i>
-<i class="hero-sl" style="background-image:url(images/top/ai-c-estimate.jpg);animation-delay:23s"></i>
 </div>
 <div class="hero-in">
 <p class="hero-label">解体から次の一歩へ</p>
