@@ -2162,9 +2162,7 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 @media (max-width:600px){.rc-ask{padding:16px}.rc-ask-btn{width:100%;justify-content:center}.rc-ask p br{display:none}}
 
 /* ========== 2026-12-01 丸信さんの修正（PDF「修正内容」） ========== */
-/* 会社名：横書きの丸ゴシック（前は明朝）。字は「株式会社丸信」の6文字だけ読み込む */
-.logo-s,.logo-l{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","M PLUS Rounded 1c",var(--font);font-weight:900;letter-spacing:.06em}
-.logo-s{font-weight:700}
+/* 「会社名は横書きで丸ゴシック」は最初の写真のアームの文字のこと（松本さん）→ 写真 fv-3-maru-yoko.jpg で対応。ヘッダーの社名は明朝のまま */
 
 /* 最初の画面の写真を5枚に（1枚 6秒・全部で30秒で一巡） */
 .hero-sl{animation-duration:30s;animation-name:heroSl5}
@@ -2176,6 +2174,10 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .btn-yl,.hero-btns .btn-yl,.fixbar .btn-yl{background:var(--yl)!important;color:var(--yl-ink)!important;border:2px solid var(--yl-bd)!important;text-shadow:none;font-weight:800}
 .btn-yl:hover,.hero-btns .btn-yl:hover,.fixbar .btn-yl:hover{background:var(--yl-h)!important;border-color:var(--yl-bd)!important;color:var(--yl-ink)!important}
 .btn-yl .ic,.hero-btns .btn-yl .ic,.fixbar .btn-yl .ic{color:var(--yl-ink)!important}
+/* ヘッダー右上の「お問い合わせ」も黄色にそろえる（松本さん） */
+.hd-cta,html.js .hd-ovl:not(.is-solid) .hd-cta{background:var(--yl)!important;color:var(--yl-ink)!important;border:2px solid var(--yl-bd)!important;text-shadow:none}
+.hd-cta:hover{background:var(--yl-h)!important;border-color:var(--yl-bd)!important;color:var(--yl-ink)!important}
+.hd-cta .ic{color:var(--yl-ink)!important}
 
 /* 最初の画面のボタンを大きく */
 .hero-btns{gap:16px;margin-top:32px}

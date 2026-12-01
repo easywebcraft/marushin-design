@@ -357,9 +357,6 @@ def head(fname, title, desc):
 {ogimg}<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="images/icon/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&amp;text=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E4%B8%B8%E4%BF%A1&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
 {TOP_HEAD if fname == 'index.html' else ''}{'' if RELEASE else theme_head()}</head>'''
 
@@ -444,7 +441,7 @@ def footer(fname):
 <a class="btn btn-white-line" href="{TEL_HREF}">{ic("phone")}電話で相談</a>
 <a class="btn btn-yl" href="contact.html">{ic("mail")}無料相談</a>
 </div>
-{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
+{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html">{ic("mail")}無料相談</a>'}
 {'' if RELEASE else theme_body()}{script}
 </body>
 </html>
@@ -650,7 +647,7 @@ def page_index():
     faq_html = ''.join(qa_html(it, n) for n, it in top_faq)
     return f'''<section class="hero">
 <div class="hero-ph">
-<img class="hero-img" src="images/top/fv-3-maru.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+<img class="hero-img" src="images/top/fv-3-maru-yoko.jpg" alt="" width="1536" height="1024" fetchpriority="high">
 <i class="hero-sl" style="background-image:url(images/top/fv-maru.jpg);animation-delay:5s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-house.jpg);background-position:52% 50%;animation-delay:11s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-2.jpg);animation-delay:17s"></i>
@@ -737,7 +734,7 @@ def page_index():
 
 {ct_band()}
 
-<div class="rqs" id="rqs">
+<div class="rqs is-wait" id="rqs">
 <a class="rqb" id="rqb" href="recruit.html"><span class="rqb-new">募集中</span><span class="rqb-ttl">従業員募集中</span><span class="rqb-go">採用情報はこちら<span aria-hidden="true">→</span></span></a>
 <aside class="rq rq-blog" id="rq-blog" aria-label="ブログのお知らせ">
 <button class="rq-tab" type="button" aria-expanded="false" aria-controls="rq-blog-pop"><span class="rq-tab-new">準備中</span><span class="rq-tab-en" lang="en">BLOG</span><span class="rq-tab-ja">ブログ</span></button>
