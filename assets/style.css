@@ -2245,3 +2245,5 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .fcta.btn-yl{width:250px;justify-content:flex-start}   /* 上の札と同じ幅にそろえる */
 .fcta-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy)}
 .fcta.btn-yl .fcta-ic .ic{width:20px;height:20px;color:#fff!important}
+/* 2026-12-02 紺の丸の周りだけ細いオレンジの輪（上の札の「募集中」のオレンジと呼び合う。縁全体のオレンジは黄色と近くてにじむのでやめた） */
+.fcta-ic{box-shadow:0 0 0 2px var(--btn-org)}
