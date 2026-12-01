@@ -2250,9 +2250,3 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 /* 2026-12-02 松本さん「右の余白が気になる」→ 字を紺の丸より右の部分の真ん中に置く（幅は上の札とそろえたまま） */
 .fcta.btn-yl{padding-right:14px}
 .fcta-tx{flex:1;text-align:center;font-size:21px;letter-spacing:.12em}
-
-/* 2026-12-02 最初の画面のボタン：派手にせず目立たせる。案A＋D（オレンジの面・左から満ちる）は却下→案B
-   B：2つとも黒の面を少し透かしてぼかす（すりガラス風）。オレンジの枠は残す。触れると黒が少し濃くなる */
-.hero-btns .btn,.hero-btns .btn-teal{background:rgba(22,24,27,.48)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
-  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
-.hero-btns .btn:hover,.hero-btns .btn:focus-visible{background:rgba(22,24,27,.72)!important}
