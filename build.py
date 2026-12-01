@@ -647,7 +647,7 @@ def page_index():
     faq_html = ''.join(qa_html(it, n) for n, it in top_faq)
     return f'''<section class="hero">
 <div class="hero-ph">
-<img class="hero-img" src="images/top/fv-3-maru-yoko.jpg?v=3" alt="" width="1536" height="1024" fetchpriority="high">
+<img class="hero-img" src="images/top/fv-3-maru-yoko.jpg?v=4" alt="" width="1536" height="1024" fetchpriority="high">
 <i class="hero-sl" style="background-image:url(images/top/fv-site.jpg?v=2);animation-delay:5s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-interior.jpg);animation-delay:11s"></i>
 <i class="hero-sl" style="background-image:url(images/top/fv-block.jpg);background-position:40% 50%;animation-delay:17s"></i>
