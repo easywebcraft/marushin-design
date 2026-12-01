@@ -2250,3 +2250,16 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 /* 2026-12-02 松本さん「右の余白が気になる」→ 字を紺の丸より右の部分の真ん中に置く（幅は上の札とそろえたまま） */
 .fcta.btn-yl{padding-right:14px}
 .fcta-tx{flex:1;text-align:center;font-size:21px;letter-spacing:.12em}
+
+/* 2026-12-02 最初の画面のボタン：派手にせず目立たせる（松本さん「おすすめで」＝案A＋D）
+   A：「無料相談」だけ重機と同じオレンジの面に白い字（白い字が読める濃さに少し深めたオレンジ）
+   D：「採用情報を見る」は今のまま。触れたとき（スマホは押したとき）にオレンジの面が左から満ちる */
+.hero-btns .btn.btn-teal{background:#D8640C!important;border-color:#D8640C!important;color:#fff!important;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.hero-btns .btn.btn-teal .ic{color:#fff!important}
+.hero-btns .btn.btn-teal:hover,.hero-btns .btn.btn-teal:focus-visible{background:#E8721A!important;border-color:#E8721A!important;transform:translateY(-2px)}
+.hero-btns .btn.btn-ghost{background:linear-gradient(var(--btn-org),var(--btn-org)) left center/0% 100% no-repeat,var(--btn-blk)!important;
+  transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s}
+.hero-btns .btn.btn-ghost:hover,.hero-btns .btn.btn-ghost:focus-visible,.hero-btns .btn.btn-ghost:active{background-size:100% 100%,auto!important;color:var(--btn-blk)!important}
+.hero-btns .btn.btn-ghost .ic{transition:color .25s}
+.hero-btns .btn.btn-ghost:hover .ic,.hero-btns .btn.btn-ghost:focus-visible .ic,.hero-btns .btn.btn-ghost:active .ic{color:var(--btn-blk)!important}
+@media (prefers-reduced-motion:reduce){.hero-btns .btn.btn-ghost,.hero-btns .btn.btn-ghost .ic{transition:none}}
