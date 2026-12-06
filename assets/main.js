@@ -211,7 +211,30 @@
       result.focus();
       return;
     }
-    // 送り先が決まったら、ここに送信の処理を入れる（成功を確かめてから完了の文を出す）
+    // 送信（2026-12-06）。send.php の返事で「届いた」と確かめてから完了の文を出す
+    var btn = form.querySelector('.btn-send');
+    var done = function (ok, msg) {
+      btn.disabled = false;
+      btn.textContent = '送信';
+      result.className = ok ? 'form-result ok' : 'form-result';
+      result.textContent = msg;
+      result.hidden = false;
+      result.focus();
+    };
+    var fail = '送信できませんでした。お手数ですが、時間をおいてもう一度お試しいただくか、お電話でご連絡ください。';
+    btn.disabled = true;
+    btn.textContent = '送信しています…';
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (d && d.ok) {
+          form.reset();
+          done(true, 'お問い合わせを受け付けました。内容を確認のうえ、担当者よりご連絡いたします。数日たっても連絡がない場合は、お手数ですがお電話でお問い合わせください。');
+        } else {
+          done(false, (d && d.message) || fail);
+        }
+      })
+      .catch(function () { done(false, fail); });
   });
 })();
 

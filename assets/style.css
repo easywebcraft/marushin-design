@@ -419,6 +419,8 @@ ul.dots>li::before{content:"";position:absolute;left:.2em;top:.8em;width:7px;hei
 .err{margin-top:6px!important;color:#B3261E;font-weight:700;font-size:14px;line-height:1.6}
 .form-sum{margin-top:8px;padding:14px 18px;background:#FFF6F5;border:1.5px solid #B3261E;border-radius:4px;color:#8C1D18;font-weight:700}
 .form-result{margin-top:20px;padding:16px 20px;background:var(--todo);border:1px solid var(--todo-line);border-radius:4px;color:#3B2F00;font-weight:700}
+.hp-fld{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn-send:disabled{opacity:.6;cursor:wait}
 .form-result.ok{background:#E7F5EC;border-color:#2E7D4F;color:#1E5C38}
 .formcard form>.note{margin-top:24px}
 .btn-send{min-width:240px;margin-top:20px}

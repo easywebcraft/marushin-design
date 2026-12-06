@@ -92,8 +92,10 @@ JOB_COND = {
         ('福利厚生', ['社会保険完備', '昇給・賞与 年2回', '寮あり（単身用・世帯用）', '営業車の貸与（通勤にも使えます）']),
     ],
 }
-# お問い合わせフォームの送り先。決まるまでは空（＝未接続。画面に「未接続」と出し、「送信しました」とは出さない）
-FORM_ENDPOINT = ''
+# お問い合わせフォームの送り先。空なら未接続（画面に「未接続」と出し、「送信しました」とは出さない）
+# 2026-12-06 Xserver の PHP（src/send.php → dist/send.php）で info@ へ送る形にした。
+# PHP が動くのは公開用（Xserver）だけなので、確認用（GitHub Pages）では送らず、その旨を出す
+FORM_ENDPOINT = 'send.php'
 
 # ページの一覧：(ファイル名, 名前, 英字, ヘッダーに出すか, 説明文)
 PAGES = [
@@ -1210,10 +1212,16 @@ def page_outline():
 
 
 def page_contact():
-    connected = bool(FORM_ENDPOINT)
-    notice = '' if connected else ('<div class="unconnected" role="note"><b>このフォームの送信機能は未接続です。</b>'
-                                   '「送信」を押しても、入力した内容はどこにも送られません。お急ぎの場合はお電話でご連絡ください。</div>')
-    if not connected:
+    connected = bool(FORM_ENDPOINT) and RELEASE
+    if connected:
+        notice = ''
+    elif FORM_ENDPOINT:
+        notice = ('<div class="unconnected" role="note"><b>確認用のページでは送信されません。</b>'
+                  '本番のホームページでは、入力した内容が ' + esc(FORM_TO) + ' に届きます。</div>')
+    else:
+        notice = ('<div class="unconnected" role="note"><b>このフォームの送信機能は未接続です。</b>'
+                  '「送信」を押しても、入力した内容はどこにも送られません。お急ぎの場合はお電話でご連絡ください。</div>')
+    if not FORM_ENDPOINT:
         TODOS.append((CUR, 0, f'お問い合わせフォームの接続（送り先は {FORM_TO} に決定。2026-11-25 丸信さん回答）'))
 
     def field(fid, label, kind='text', required=False, hint='', attrs='', area=False):
@@ -1240,7 +1248,8 @@ def page_contact():
         field('zip', '郵便番号', 'text', False, '', ' autocomplete="postal-code" inputmode="numeric"'),
         field('address', '住所', 'text', False, '', ' autocomplete="street-address"'),
         field('message', 'お問合せ内容', required=True, area=True),
-    ])
+    ]) + ('<div class="hp-fld" aria-hidden="true"><label for="hp_url">この欄は空のままにしてください</label>'
+          '<input id="hp_url" name="hp_url" type="text" tabindex="-1" autocomplete="off"></div>')
     endpoint = f' data-endpoint="{esc(FORM_ENDPOINT)}"' if connected else ''
     return f'''{page_head('contact.html')}
 <section class="sec">
@@ -1529,6 +1538,7 @@ def main():
         shutil.copytree(BASE / 'images', SITE / 'images')
         shutil.copy2(BASE / 'favicon.ico', SITE / 'favicon.ico')
         (SITE / '.htaccess').write_text(htaccess(), encoding='utf-8')   # ブラウザはサイトの一番上の favicon.ico も見に行く（2026-11-21 公開前の点検で追加）
+        shutil.copy2(SRC / 'send.php', SITE / 'send.php')   # お問い合わせフォームの送信（2026-12-06）
         print(f'公開用を {SITE} に書き出しました。')
         if TODOS or FRAMES:
             print('\n公開の前に確かめることが残っています：')
