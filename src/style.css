@@ -2268,6 +2268,6 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 @media (max-width:767px){:root{--fz:1.06;--fz2:1.03}}
 
 /* 2026-12-07 丸信さん：最初の画面の「解体は創造の始まり」を少し大きく（見出しの4分の1ほど）・説明文を大きく2行に */
-.hero-label{font-size:17px}
+.hero-label{font-size:clamp(22px,2vw,28px);letter-spacing:.12em}  /* 12/7（後）「小さい。春日井市を中心により大きいくらいに」 */
 .hero-sub{margin-top:24px;max-width:none;font-size:clamp(18px,1.55vw,22px);line-height:1.75}
-@media (max-width:767px){.hero-label{font-size:16px}.hero-sub{font-size:17px}}
+@media (max-width:767px){.hero-label{font-size:20px}.hero-sub{font-size:17px}}

@@ -115,6 +115,8 @@ PAGES = [
      '株式会社丸信の会社概要、社長あいさつ、経営方針、許可・保有資格、所在地をご案内します。'),
     ('voice.html', 'お客様の声', 'VOICE', False,
      '解体工事を施工させていただいたお客様からいただいたお言葉をご紹介します。'),
+    ('blog.html', 'ブログ', 'BLOG', False,
+     '株式会社丸信のブログです。ただいま準備中です。'),
     ('faq.html', 'よくある質問', 'FAQ', True,
      'お見積もり、対応エリア、工事の内容、工事前後の準備や手続きなど、解体工事についてよくいただくご質問にお答えします。'),
     ('contact.html', 'お問い合わせ', 'CONTACT', False,
@@ -669,7 +671,6 @@ def page_index():
 <a class="btn btn-ghost btn-lg" href="recruit.html">採用情報を見る{ic("chev")}</a>
 </div>
 </div>
-<span class="hero-scroll" aria-hidden="true">scroll</span>
 </section>
 
 <section class="sec cm-sec has-wm" data-wm="STANCE" aria-labelledby="h-torikumi">
@@ -741,14 +742,7 @@ def page_index():
 
 {ct_band()}
 
-<div class="rqs is-wait" id="rqs">
-<aside class="rq rq-blog" id="rq-blog" aria-label="ブログのお知らせ">
-<button class="rq-tab" type="button" aria-expanded="false" aria-controls="rq-blog-pop"><span class="rq-tab-new">準備中</span><span class="rq-tab-en" lang="en">BLOG</span><span class="rq-tab-ja">ブログ</span></button>
-<div class="rq-pop" id="rq-blog-pop">
-<div class="rq-in rq-soon"><p class="rq-soon-en" lang="en">BLOG</p><p class="rq-soon-ttl">ブログ</p><p class="rq-soon-st">ただいま準備中です</p><p class="rq-soon-tx"><span>公開まで</span><span>今しばらくお待ちください</span></p></div>
-</div>
-</aside>
-</div>'''
+'''
 
 
 def page_about():
@@ -1287,6 +1281,18 @@ def page_contact():
 </section>'''
 
 
+def page_blog():
+    """ブログ（準備中）。2026-12-07 丸信さん「ページの一番下のメニュー一覧に、よくある質問の上あたりにそっと入れておくだけで」
+    （前はトップの右下に「ブログ 準備中」の札を出していた）"""
+    return f'''{page_head('blog.html')}
+<section class="sec">
+<div class="wrap wrap-m center">
+<p class="lead">ブログは、ただいま準備中です。<br>公開まで今しばらくお待ちください。</p>
+<p class="mt-xl"><a class="btn btn-teal" href="./">ホームへ戻る{ic("chev")}</a></p>
+</div>
+</section>'''
+
+
 def page_policy():
     """プライバシーポリシー。2026-11-20 松本さん「案を作って」で、2013年の文章を今の個人情報保護法に合わせて書き直した
     （事業者の住所・代表者、安全管理の取り組み、開示などの請求、窓口を足し、使っていない「新商品のお知らせ」を外した）"""
@@ -1500,7 +1506,7 @@ def page_check():
 BUILDERS = {
     'index.html': page_index, 'about.html': page_about, 'jigyo.html': page_jigyo, 'price.html': page_price, 'case.html': page_case,
     'flow.html': page_flow, 'outline.html': page_outline, 'voice.html': page_voice, 'faq.html': page_faq,
-    'contact.html': page_contact, 'policy.html': page_policy, 'recruit.html': page_recruit,
+    'contact.html': page_contact, 'policy.html': page_policy, 'blog.html': page_blog, 'recruit.html': page_recruit,
 }
 
 
