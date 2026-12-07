@@ -1358,7 +1358,7 @@ def page_recruit():
 <div class="rc-job-tx"><h3>{esc(name)}</h3><p class="rc-desc">{esc(desc)}</p>{pay}
 <ul class="rc-tags">{"".join(f"<li>{esc(t)}</li>" for t in tags)}</ul></div>
 <details class="rc-more"><summary>詳しい条件を見る</summary><div class="rc-pop">
-<div class="rc-pop-h" aria-hidden="true"><p class="rc-pop-n">{esc(name)}</p>{pay}</div><dl class="rc-cond">{rows}</dl>
+<div class="rc-pop-h" aria-hidden="true"><p class="rc-pop-n">{esc(name)}</p><div class="rc-pop-pays">{pay}</div></div><dl class="rc-cond">{rows}</dl>
 <div class="rc-btns">{btn}</div><p class="rc-via">応募は採用サイト（Airワーク）の画面で受け付けています</p></div></details></li>''')
     # 営業は「現在募集しておりません」（丸信さん）。押せる所は置かない
     # 営業も左の一覧に並べる（2026-11-27 松本さん）。右の枠には「現在募集しておりません」を出す。スマホでは開く欄なし

@@ -2049,6 +2049,7 @@ html.rc-side .rc-job.is-on .rc-pop{opacity:1;visibility:visible;transform:none;t
 html.rc-side .rc-pop-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
 html.rc-side .rc-pop-n{font-size:calc(20px*var(--fz2));font-weight:700;color:var(--navy)}
 html.rc-side .rc-pop-h .rc-pay{margin:0}
+html.rc-side .rc-pop-pays{display:flex;flex-direction:column;gap:4px}  /* 2026-12-07 4t と 10t の給与を同じ列にそろえる */
 html.rc-side .rc-pop-h .rc-pay small{display:inline;margin-left:6px}
 html.rc-side .rc-pop .rc-cond{margin-top:6px}
 @media (prefers-reduced-motion:reduce){html.rc-side .rc-pop,html.rc-side .rc-job.is-on .rc-pop{transition:none;transform:none}}
