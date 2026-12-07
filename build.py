@@ -113,8 +113,6 @@ PAGES = [
      'ご相談・お見積もりから、届出、近隣へのご挨拶、解体工事、整地、工事終了のご挨拶までの流れをご説明します。'),
     ('outline.html', '会社案内', 'COMPANY', True,
      '株式会社丸信の会社概要、社長あいさつ、経営方針、許可・保有資格、所在地をご案内します。'),
-    ('voice.html', 'お客様の声', 'VOICE', False,
-     '解体工事を施工させていただいたお客様からいただいたお言葉をご紹介します。'),
     ('blog.html', 'ブログ', 'BLOG', False,
      '株式会社丸信のブログです。ただいま準備中です。'),
     ('faq.html', 'よくある質問', 'FAQ', True,
@@ -608,6 +606,8 @@ RewriteEngine On
 RewriteRule ^faq/解体用語集.*\\.html$ /faq.html [R=301,L]
 RewriteRule ^(faq|category/faq|category/words)/?$ /faq.html [R=301,L]
 RewriteRule ^sitemap\\.html$ / [R=301,L]
+# お客様の声は 2026-12-07 に無くした（丸信さん）→施工事例へ
+RewriteRule ^voice\\.html$ /case.html [R=301,L]
 RewriteRule ^.+\\.html/trackback/?$ / [R=301,L]
 RewriteRule ^(feed|feed/atom)/?$ / [R=301,L]
 RewriteRule ^(wp-atom|xmlrpc)\\.php$ / [R=301,L]
@@ -693,14 +693,6 @@ def page_index():
 </div>
 <ol class="wk">{works_html}</ol>
 <p class="center cm-more"><a class="btn btn-navy cm-btn" href="case.html">施工事例をもっと見る{ic("chev")}</a></p>
-</div>
-</section>
-
-<section class="sec vc-sec has-wm" data-wm="VOICE" aria-labelledby="h-voice">
-<div class="wrap">
-<p class="cm-en" lang="en">VOICE</p><h2 class="t-ttl" id="h-voice">お客様の声</h2>
-<ul class="vc">{voices}</ul>
-<p class="center t-more"><a class="tlink t-link" href="voice.html">お客様の声を見る<svg class="t-arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
 
@@ -962,7 +954,6 @@ def page_price():
 <div class="pr-tw"><table class="pr-ot-t"><caption class="vh">その他の工事・処分の料金</caption>
 <thead><tr><th scope="col" colspan="2">項目</th><th scope="col">内容</th><th scope="col" class="num">費用</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
-{todo('土間コンクリートのはつり・ブロック塀の単位（いただいた表では m³、今のサイトでは m² です。面積の m² で載せています）')}
 <div class="pr-info"><span class="pr-i" aria-hidden="true">i</span>
 <div><h3>着工前のご準備・別途費用について</h3><p>解体工事着工までのご準備や、別途費用が発生する場合については、<a href="faq.html#q9">よくある質問</a>もご覧ください。</p></div>
 <a class="btn pr-info-btn" href="faq.html#q9">よくある質問を見る{arw}</a></div>
@@ -1325,12 +1316,7 @@ PRIO = [
      '新しい金額が決まりましたらお送りください（今は今のサイトの金額のまま載せています）', False),
     ('料金の税込みの表示', '高', '一般のお客様向けに料金を載せるときは、税込みの総額で表示する決まり（総額表示の義務）があります。税別の金額だけでは決まりに合いません',
      '税別の金額に、税込みの金額を並べて出す形でよいかを教えてください', False),
-    ('はつり・ブロック塀の単位', '中', '単位が違うと、お見積りの金額と大きく食い違います',
-     'm³（体積）と m²（面積）のどちらが正しいかを教えてください', False),
-    ('E-MAIL と主要取引銀行の行', '中', '残す場合、銀行名は今の名前（あいち銀行・三菱ＵＦＪ銀行）に直す必要があります',
-     '消してよいか、残すかを教えてください', False),
     ('改定日', '中', '', '', True),
-    ('お客様の声のページ', '低', '', '無くすか、残すかを教えてください（残す場合は、メニューの下の段やフッターからつなぎます）', False),
     ('求人の案内', '低', '', '「未経験者歓迎」など、求人の案内に載せたい言葉があれば教えてください', False),
 ]
 PRIO_ORDER = {'高': 0, '中': 1, '低': 2}
@@ -1412,7 +1398,6 @@ def page_recruit():
 </div></details>
 <details class="rc-acc"><summary>ご家族の方へ</summary><div class="rc-acc-b">
 <p>平成15年に法人化して以来、丁寧な建物解体技術が評価され、お客様が着実に増えています。また、官公庁からの仕事も増え、地域社会にも貢献して参りました。</p>
-{todo('「平成15年に法人化して17年」は今の年と合わないため「法人化して以来」にしています')}
 <p>作業スタッフは能力次第で随時昇給し、資格取得も会社がバックアップするなど、長く勤められる環境の整備をしています。</p>
 <p>建築業界経験者も、全くの未経験者も大歓迎。ご入社される全ての方々を将来の幹部候補としてお迎えしております。</p>
 </div></details>
@@ -1505,7 +1490,7 @@ def page_check():
 
 BUILDERS = {
     'index.html': page_index, 'about.html': page_about, 'jigyo.html': page_jigyo, 'price.html': page_price, 'case.html': page_case,
-    'flow.html': page_flow, 'outline.html': page_outline, 'voice.html': page_voice, 'faq.html': page_faq,
+    'flow.html': page_flow, 'outline.html': page_outline, 'faq.html': page_faq,
     'contact.html': page_contact, 'policy.html': page_policy, 'blog.html': page_blog, 'recruit.html': page_recruit,
 }
 
