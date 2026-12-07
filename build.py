@@ -113,6 +113,8 @@ PAGES = [
      'ご相談・お見積もりから、届出、近隣へのご挨拶、解体工事、整地、工事終了のご挨拶までの流れをご説明します。'),
     ('outline.html', '会社案内', 'COMPANY', True,
      '株式会社丸信の会社概要、社長あいさつ、経営方針、許可・保有資格、所在地をご案内します。'),
+    ('voice.html', 'お客様の声', 'VOICE', False,
+     '解体工事を施工させていただいたお客様からいただいたお言葉をご紹介します。'),
     ('blog.html', 'ブログ', 'BLOG', False,
      '株式会社丸信のブログです。ただいま準備中です。'),
     ('faq.html', 'よくある質問', 'FAQ', True,
@@ -606,8 +608,6 @@ RewriteEngine On
 RewriteRule ^faq/解体用語集.*\\.html$ /faq.html [R=301,L]
 RewriteRule ^(faq|category/faq|category/words)/?$ /faq.html [R=301,L]
 RewriteRule ^sitemap\\.html$ / [R=301,L]
-# お客様の声は 2026-12-07 に無くした（丸信さん）→施工事例へ
-RewriteRule ^voice\\.html$ /case.html [R=301,L]
 RewriteRule ^.+\\.html/trackback/?$ / [R=301,L]
 RewriteRule ^(feed|feed/atom)/?$ / [R=301,L]
 RewriteRule ^(wp-atom|xmlrpc)\\.php$ / [R=301,L]
@@ -693,6 +693,14 @@ def page_index():
 </div>
 <ol class="wk">{works_html}</ol>
 <p class="center cm-more"><a class="btn btn-navy cm-btn" href="case.html">施工事例をもっと見る{ic("chev")}</a></p>
+</div>
+</section>
+
+<section class="sec vc-sec has-wm" data-wm="VOICE" aria-labelledby="h-voice">
+<div class="wrap">
+<p class="cm-en" lang="en">VOICE</p><h2 class="t-ttl" id="h-voice">お客様の声</h2>
+<ul class="vc">{voices}</ul>
+<p class="center t-more"><a class="tlink t-link" href="voice.html">お客様の声を見る<svg class="t-arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
 
@@ -1317,6 +1325,7 @@ PRIO = [
     ('料金の税込みの表示', '高', '一般のお客様向けに料金を載せるときは、税込みの総額で表示する決まり（総額表示の義務）があります。税別の金額だけでは決まりに合いません',
      '税別の金額に、税込みの金額を並べて出す形でよいかを教えてください', False),
     ('改定日', '中', '', '', True),
+    ('お客様の声のページ', '低', '', '無くすか、残すかを教えてください（残す場合は、メニューの下の段やフッターからつなぎます）', False),
     ('求人の案内', '低', '', '「未経験者歓迎」など、求人の案内に載せたい言葉があれば教えてください', False),
 ]
 PRIO_ORDER = {'高': 0, '中': 1, '低': 2}
@@ -1490,7 +1499,7 @@ def page_check():
 
 BUILDERS = {
     'index.html': page_index, 'about.html': page_about, 'jigyo.html': page_jigyo, 'price.html': page_price, 'case.html': page_case,
-    'flow.html': page_flow, 'outline.html': page_outline, 'faq.html': page_faq,
+    'flow.html': page_flow, 'outline.html': page_outline, 'voice.html': page_voice, 'faq.html': page_faq,
     'contact.html': page_contact, 'policy.html': page_policy, 'blog.html': page_blog, 'recruit.html': page_recruit,
 }
 
