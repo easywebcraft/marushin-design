@@ -45,11 +45,11 @@ JOBS = [
      ['残業ほぼなし', '寮あり', '前職の給与保証']),
     ('重機オペレーター', 'images/recruit/juki.jpg', 400, 250,
      '解体工事の現場で、重機を動かして建物を解体します。車両系建設機械の技能講習の修了が必要です。',
-     [('日給 1万7000円〜2万2000円', '月給36万円以上も選べます', '4627236')],
+     [('日給 1万7000円〜2万2000円', '月給34万円以上も選べます', '4627236')],
      ['残業ほぼなし', '遠方での勤務なし', '前職の給与保証']),
     ('ダンプドライバー（4t・10t）', 'images/recruit/dump.jpg', 400, 250,
      'ダンプの運転と、廃材の選別・運搬、解体作業を行います。4tは中型免許、10tは大型免許が必要です。',
-     [('4t 日給 1万5000円〜2万円', '', '4627177'), ('10t 日給 1万6000円〜2万円', '月給35万円以上も選べます', '4627203')],
+     [('4t 日給 1万5000円〜2万円', '月給30万円以上も選べます', '4627177'), ('10t 日給 1万6000円〜2万円', '月給32万円以上も選べます', '4627203')],
      ['残業ほぼなし', '遠方での勤務なし', '前職の給与保証']),
     ('監理技術者', 'images/recruit/kanri.jpg', 400, 250,
      'お客様との打ち合わせ、施工計画書や官公庁への書類の作成、協力業者さんへの発注、工程の管理を担当します。',
@@ -69,7 +69,7 @@ JOB_COND = {
     ],
     '重機オペレーター': [
         ('仕事内容', ['解体工事の現場で、重機を使った解体作業（ビル・工場・一般住宅など）']),
-        ('給与', ['日給 17,000円〜22,000円、または月給 36万円以上（どちらか選べます）', '前職の給与保証あり', '交通費 規定支給（月1万円まで）']),
+        ('給与', ['日給 17,000円〜22,000円、または月給 34万円以上（どちらか選べます）', '前職の給与保証あり', '交通費 規定支給（月1万円まで）']),
         ('勤務時間', ['8:00〜17:00（休憩90分）', '残業ほぼなし']),
         ('休日', [HOLI_DAY, '月給の方：週休2日制（日・祝日＋ほか1日・当社カレンダー）', '夏季休暇・年末年始休暇']),
         ('応募の条件', ['車両系建設機械（解体用）運転技能講習の修了', '車両系建設機械（整地・運搬・積込み用及び掘削用）運転技能講習の修了']),
@@ -77,7 +77,7 @@ JOB_COND = {
     ],
     'ダンプドライバー（4t・10t）': [
         ('仕事内容', ['ダンプの運転と、解体作業・廃材の選別・運搬', '現場は春日井市から車で1時間ほどのエリア内']),
-        ('給与', ['4t：日給 15,000円〜20,000円', '10t：日給 16,000円〜20,000円', 'どちらも月給 35万円以上も選べます', '交通費 規定支給']),
+        ('給与', ['4t：日給 15,000円〜20,000円（月給 30万円以上も選べます）', '10t：日給 16,000円〜20,000円（月給 32万円以上も選べます）', '交通費 規定支給']),
         ('勤務時間', ['8:00〜17:00（休憩90分・現場によります）', '残業ほぼなし']),
         ('休日', [HOLI_DAY, '月給の方：週休2日制（当社カレンダー）', '夏季休暇・年末年始休暇']),
         ('応募の条件', ['4t：中型自動車免許（AT限定不可）以上', '10t：大型自動車免許', '未経験の方も歓迎します']),
@@ -362,6 +362,9 @@ def head(fname, title, desc):
 {ogimg}<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="images/icon/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
 {TOP_HEAD if fname == 'index.html' else ''}{'' if (RELEASE or not SHOW_THEME) else theme_head()}</head>'''
 
@@ -446,7 +449,6 @@ def footer(fname):
 <a class="btn btn-white-line" href="{TEL_HREF}">{ic("phone")}電話で相談</a>
 <a class="btn btn-teal" href="contact.html">{ic("mail")}無料相談</a>
 </div>
-{'' if fname == 'contact.html' else f'<a class="fcta btn btn-yl is-wait" id="fcta" href="contact.html"><span class="fcta-ic">{ic("mail")}</span><span class="fcta-tx">無料相談</span></a>'}
 {'' if (RELEASE or not SHOW_THEME) else theme_body()}{script}
 </body>
 </html>
@@ -659,9 +661,9 @@ def page_index():
 <i class="hero-sl" style="background-image:url(images/top/fv-maru.jpg);animation-delay:23s"></i>
 </div>
 <div class="hero-in">
-<p class="hero-label">解体から次の一歩へ</p>
+<p class="hero-label">解体は創造の始まり</p>
 <h1>建物の解体は<br><em>丸信へ</em></h1>
-<p class="hero-sub">春日井市を中心に、<span class="nw">愛知・岐阜・三重の解体工事を承ります。</span></p>
+<p class="hero-sub">春日井市を中心に<br>愛知・岐阜・三重の解体工事を承ります。</p>
 <div class="hero-btns">
 <a class="btn btn-teal btn-lg" href="contact.html">{ic("mail")}無料相談</a>
 <a class="btn btn-ghost btn-lg" href="recruit.html">採用情報を見る{ic("chev")}</a>
@@ -740,7 +742,6 @@ def page_index():
 {ct_band()}
 
 <div class="rqs is-wait" id="rqs">
-<a class="rqb" id="rqb" href="recruit.html"><span class="rqb-new">募集中</span><span class="rqb-ttl">従業員募集中</span><span class="rqb-go">採用情報はこちら<span aria-hidden="true">→</span></span></a>
 <aside class="rq rq-blog" id="rq-blog" aria-label="ブログのお知らせ">
 <button class="rq-tab" type="button" aria-expanded="false" aria-controls="rq-blog-pop"><span class="rq-tab-new">準備中</span><span class="rq-tab-en" lang="en">BLOG</span><span class="rq-tab-ja">ブログ</span></button>
 <div class="rq-pop" id="rq-blog-pop">
