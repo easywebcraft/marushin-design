@@ -102,7 +102,7 @@ PAGES = [
     ('index.html', 'ホーム', '', False,
      '解体のご相談なら、愛知県（春日井市・小牧市・尾張旭市・瀬戸市・名古屋市等）の株式会社丸信へ。事業内容・施工事例・料金表・施工の流れを掲載しています。'),
     ('about.html', '丸信について', 'ABOUT', True,
-     '株式会社丸信の解体工事への考え方、近隣への配慮、対応する工事、対応エリアをご紹介します。'),
+     '株式会社丸信の解体工事への考え方、近隣への配慮、対応可能な工事、対応エリアをご紹介します。'),
     ('jigyo.html', '事業内容', 'SERVICE', True,
      '株式会社丸信の事業内容です。木造から鉄骨造・RC造までの建物解体工事、アスベスト（石綿）の調査・除去工事、産業廃棄物の収集運搬・適正処理を行います。'),
     ('price.html', '料金表', 'PRICE', True,
@@ -529,16 +529,23 @@ def sanpai_prefs(company):
 
 
 def eco_block(company):
-    """法令と環境への取り組み（会社の理念・方針の文を言い換えたもの。新しいことは足さない）。
-    2026-11-20 トップから「丸信について」の方針の下へ移した"""
+    """法令と環境への取り組み。2026-12-08 丸信さんの修正案：文は丸信さんの原稿のまま・縦並び・見出しは「丸信の方針」と同じ大きさ。
+    「汚染土壌の浄化」は原稿に無いので外した。県名は company.json の許可から"""
+    prefs = "・".join(sanpai_prefs(company))
     eco = [
-        ('法令にもとづく施工', '契約内容と建設リサイクル法にもとづいた施工計画を守り、ご依頼の目的に沿った工事を行います。'),
-        ('廃棄物の適正な処分', f'解体で出た廃棄物を正しく分けて処分し、リサイクルで排出を減らします。産業廃棄物収集運搬業の許可（{"・".join(sanpai_prefs(company))}）を持っています。'),
-        ('汚染土壌の浄化', '汚染された土壌の浄化に取り組んでいます。'),
-        ('車両と重機の省エネ', '解体工事で使う車両・重機の燃費の向上に努めます。'),
+        ('法令に基づく施工', ['建設業法や建設リサイクル法、大気汚染防止法（石綿障害予防規則）などの関係法令を遵守し、適正な手順で工事を進めます。',
+                         '事前の綿密な現地調査とお客様のご要望・その後の土地活用の目的に合わせた工法を選定し、必要に応じて詳細な施工計画書を作成した上で、安全かつ確実な施工を行います。']),
+        ('廃棄物の適正な処分', ['現場での徹底した分別解体により、木材やコンクリート、鉄くずなどの再資源化（リサイクル）を推進し、廃棄物の削減に努めています。',
+                          f'また、産業廃棄物収集運搬業の許可（{prefs}）を保有しており、マニフェスト（産業廃棄物管理票）に基づき、提携する中間処理施設・最終処分場へ適正に搬出・処理を行っています。']),
+        ('車両と重機の省エネ', ['解体工事で使用する重機やダンプ等の車両について、不要なアイドリングストップの徹底や日々の点検・整備を行い、燃費の向上と排出ガス・CO2の削減に努めています。',
+                          'また、効率的な搬出計画を立てて無駄な往復を減らすなど、現場全体で環境負荷の低減に取り組んでいます。']),
     ]
-    items = ''.join(f'<li><h4>{t}</h4><p>{d}</p></li>' for t, d in eco)
-    return f'<div class="eco"><h3 class="eco-ttl">法令と環境への取り組み</h3><ul class="eco-l">{items}</ul></div>'
+    return ''.join(f'<li><span class="au-pn" aria-hidden="true">{n:02d}</span><div><h3>{t}</h3>' + ''.join(f'<p>{x}</p>' for x in ps) + '</div></li>'
+                   for n, (t, ps) in enumerate(eco, 1))
+
+
+# 対応可能な工事（2026-12-08 丸信さん：絵の横並びはリンクに見えるので、縦並びの箇条書きに。文は原稿のまま）
+KINDS2 = ['木造住宅解体', '鉄骨造、鉄筋コンクリート造解体', '店舗、事務所解体', '庭木、庭石撤去', '不用品処分その他']
 
 
 # 対応する工事の種類と絵（「丸信について」とトップで同じものを使う）
@@ -750,34 +757,24 @@ def page_about():
             return f'<figure class="au-ph"><img src="{src}" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure>'
         return f'<div class="au-ph">{frame(label)}</div>'
 
+    # 2026-12-08 丸信さんの修正案：見出し「お伝えしたいこと」・3項目とも原稿のまま。写真は中身に合わせて替えた（松本さん選択）
     feats = [
-        ('解体専門の会社へ直接ご依頼', '地域に根付いた解体専門の会社へ直接ご相談いただけます。<br>下請業者への発注による中間マージンが発生しません。',
-         'images/top/flow-2.jpg', '', ''),   # 「解体費用は確実に安くなります」の言い切りは外したまま（2026-11-20 松本さん「今のままでOK」）
-        ('着工前から近隣に配慮', '振動や騒音、チリ・ホコリに配慮し、工事前には丁寧にご挨拶。<br>万が一のトラブルにも、速やかに対応します。',
+        ('解体専門の当社が直接施工', '地域に根付いた解体専門の当社へ直接ご相談いただけます。<br>下請業者への発注による中間マージンが発生しません。',
          'images/top/flow-3.jpg', '', ''),
-        ('工事が終わっても丁寧に', '工事完了後も改めてご挨拶。ご協力への感謝をお伝えし、<br>ご迷惑がなかったかを確認します。',
-         'images/top/flow-4.jpg', '', ''),
+        ('現地調査に基づく明朗で分かりやすいお見積り', '事前に建物の構造や周辺環境をしっかりと調査したうえで、内訳の明確なお見積りを提示します。<br>追加工事が必要な場合も必ず事前にご説明し、ご納得いただいてから作業を進めます。',
+         'images/top/ai-c-estimate.jpg', '', ''),
+        ('特定建設業許可と<br>有資格者による安全・適正な施工', '厳しい基準を満たした特定建設業許可を取得し、1級建築施工管理技士や石綿調査者などの有資格者が在籍しています。<br>アスベストの事前調査から廃棄物の適正処分まで、法令を遵守して責任を持って対応します。',
+         'images/top/flow-2.jpg', '', ''),
     ]
     feat_html = ''.join(
         f'<li><div class="au-card"><span class="au-n" aria-hidden="true">{n:02d}</span><div class="au-tx"><h3>{t}</h3><p>{d}</p>{todo(td) if td else ""}</div></div>{photo(src, lb)}</li>'
         for n, (t, d, src, lb, td) in enumerate(feats, 1))
 
-    kinds_html = kinds_list()
+    kinds_html = ''.join(f'<li>{esc(k)}</li>' for k in KINDS2)
     area_rows = ''.join(f'<div><dt>{esc(a["pref"])}</dt><dd>{esc(a["cities"])}</dd></div>' for a in company['area'])
 
-    pol = [
-        ('法令順守', '法令・条例を守り、従業員や<br>協力業者への周知を徹底します。'),
-        ('顧客満足', '十分な対話と説明を心がけ、<br>ご要望に応える工事を目指します。'),
-        ('近隣協定', '事前の説明と誠実な対応で、<br>近隣の皆様への配慮を徹底します。'),
-        ('継続的な運用・改善', '社会の変化に対応し、技術・サービスの<br>向上に取り組みます。'),
-    ]
-    pol_html = ''.join(f'<li><span class="au-pn" aria-hidden="true">{n:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for n, (t, d) in enumerate(pol, 1))
-
-    land = [   # 写真は 2026-11-20 松本さんにいただいたイメージ写真
-        ('駐車場運営', '使わなくなった土地の、駐車場としての活用をご提案します。', 'images/about/parking.jpg'),
-        ('土木工事・外構整備', 'フェンス・門扉・カーポートなど、土地活用に伴う工事もご相談ください。', 'images/about/gaikou.jpg'),
-    ]
-    land_html = ''.join(f'<li>{photo(src, t)}<h3>{t}</h3><p>{d}</p></li>' for t, d, src in land)
+    # 2026-12-08 丸信さん：「丸信の方針」4項目は会社案内と重なるので削除。土地活用は「特に力を入れていないので、さらっと」
+    land_ph = ''.join(f'<img src="images/about/{f}.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">' for f in ('parking', 'gaikou'))
 
     return f'''{page_head('about.html')}
 <section class="sec au-mind has-wm" data-wm="MIND" aria-labelledby="h-mind">
@@ -785,26 +782,27 @@ def page_about():
 <figure class="au-ph au-staff"><img src="images/about-staff.jpg" alt="丸信の社員の集合写真" width="2000" height="1003" loading="lazy" decoding="async"></figure>
 <div class="au-mind-tx"><p class="cm-en" lang="en">OUR MIND</p><p class="au-sub">解体工事への想い</p>
 <h2 class="t-ttl au-big" id="h-mind">一番大切なのは<br>ご近所様への気配り</h2>
-<p>工事の後も、ここで暮らすお客様のために。<br>ご近所様へのご挨拶から、日々の作業まで。<br>熟練の技術と一人ひとりの気配りで、安心してお任せいただける解体工事を目指します。</p></div>
+<p>工事が終わったあとも、お客様はその場所で暮らし続けます。<br>だからこそ私たちは、工事前後のご挨拶から日々の丁寧な作業、現場周辺の清掃まで、ご近所様への気配りを徹底しています。<br>安心してお任せいただける解体工事をお約束します。</p></div>
 </div>
 </section>
 
 <section class="sec au-cm-sec has-wm" data-wm="COMMITMENT" aria-labelledby="h-au-cm">
 <div class="wrap">
-<p class="cm-en" lang="en">OUR COMMITMENT</p><h2 class="t-ttl" id="h-au-cm">丸信の取り組み</h2>
+<p class="cm-en" lang="en">OUR COMMITMENT</p><h2 class="t-ttl" id="h-au-cm">お伝えしたいこと</h2>
 <ol class="au-cm">{feat_html}</ol>
 </div>
 </section>
 
 <section class="sec au-svc-sec has-wm" data-wm="SERVICE" aria-labelledby="h-svc">
 <div class="wrap">
-<p class="cm-en" lang="en">SERVICE</p><h2 class="t-ttl" id="h-svc">対応する工事</h2>
-<p class="t-sub">木造住宅から店舗・事務所まで、建築様式を問わず対応します。</p>
-<ul class="au-kinds">{kinds_html}</ul>
+<p class="cm-en" lang="en">SERVICE</p><h2 class="t-ttl" id="h-svc">対応可能な工事</h2>
+<div class="au-svc">
+<div class="au-svc-l"><ul class="au-kl">{kinds_html}</ul>
+<a class="btn btn-navy cm-btn au-btn" href="price.html">料金表を見る{arw}</a></div>
 <div class="au-hand">
 <div class="au-hand-h"><p class="au-sub">手壊しによる解体</p><h3 class="t-ttl">細かな場所こそ<br>手壊しで丁寧に</h3></div>
-<div class="au-hand-b"><p>道幅が狭く重機が入れない場所や、隣接する建物に注意が必要な箇所にも対応。機械ではできない細かな部分を、人の手で丁寧に解体します。</p>
-<a class="btn btn-navy cm-btn au-btn" href="price.html">料金表を見る{arw}</a></div>
+<div class="au-hand-b"><p>道幅が狭く重機が入れない場所や、隣接する建物に注意が必要な箇所にも対応。機械ではできない細かな部分を、人の手で丁寧に解体します。</p></div>
+</div>
 </div>
 </div>
 </section>
@@ -817,25 +815,25 @@ def page_about():
 </div>
 </section>
 
-<section class="sec au-pol-sec has-wm" data-wm="POLICY" aria-labelledby="h-pol">
+<section class="sec au-pol-sec has-wm" data-wm="COMPLIANCE" aria-labelledby="h-eco">
 <div class="wrap">
-<p class="cm-en" lang="en">POLICY</p><h2 class="t-ttl" id="h-pol">丸信の方針</h2>
-<ul class="au-pol">{pol_html}</ul>
-{eco_block(company)}
+<p class="cm-en" lang="en">COMPLIANCE</p><h2 class="t-ttl" id="h-eco">法令と環境への取り組み</h2>
+<ol class="au-eco">{eco_block(company)}</ol>
 </div>
 </section>
 
 <section class="au-note-sec" aria-labelledby="h-note">
 <div class="wrap"><div class="au-note">
 <h2 id="h-note">解体業者選びで後悔しないために</h2>
-<p>見積もりの金額だけでなく、工事内容や廃棄物の処理方法も確認しましょう。不安な点は、事前にご相談ください。</p>
+<p>見積金額だけでなく、近隣への対応や廃棄物の処理方法も必ず確認してください。<br>「挨拶もなく工事が始まった」とトラブルになることも多々あるようです。<br>さらに、廃棄物の不法投棄によって依頼主にも罰金などが科されることがあります。<br>安さだけで選ぶと、後々大きな後悔につながる恐れがあります。<br>工事後も安心してその土地で過ごせるよう、適正な手順と丁寧な対応を行う業者を選ぶことが大切です。</p>
 </div></div>
 </section>
 
-<section class="sec au-land-sec has-wm" data-wm="LAND USE" aria-labelledby="h-land">
-<div class="wrap">
-<p class="cm-en" lang="en">LAND USE</p><h2 class="t-ttl" id="h-land">解体のその先土地活用まで</h2>
-<ul class="au-land">{land_html}</ul>
+<section class="sec au-land-sec" aria-labelledby="h-land">
+<div class="wrap au-land2">
+<div><p class="cm-en" lang="en">LAND USE</p><h2 class="t-ttl" id="h-land">解体後の整備もご相談ください</h2>
+<p>解体して更地にした後の、駐車場舗装や外構整備などの手配も承っております。<br>ご希望があればお気軽にご相談ください。</p></div>
+<div class="au-land2-ph">{land_ph}</div>
 </div>
 </section>
 
