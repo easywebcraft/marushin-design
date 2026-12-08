@@ -162,7 +162,7 @@
       if (!val('email2')) return '確認用のメールアドレスを入力してください。';
       return val('email') === val('email2') ? '' : 'メールアドレスが一致していません。もう一度ご確認ください。';
     }],
-    ['message', function () { return val('message') ? '' : 'お問合せ内容を入力してください。'; }]
+    ['message', function () { return val('message') ? '' : 'お問い合わせ内容を入力してください。'; }]
   ];
 
   var show = function (name, msg) {
@@ -456,7 +456,7 @@
   apply();
 })();
 
-/* 採用情報の「採用についてのお問い合わせ」から来たときは、お問合せ内容の最初に一行入れておく（2026-11-27 松本さん） */
+/* 採用情報の「採用についてのお問い合わせ」から来たときは、お問い合わせ内容の最初に一行入れておく（2026-11-27 松本さん） */
 (function () {
   var m = document.getElementById('message');
   if (!m || m.value || !/[?&]about=recruit\b/.test(location.search)) return;

@@ -52,7 +52,7 @@ $message = preg_replace('/[\x00-\x08\x0B-\x1F\x7F]+/u', '', $message);
 $message = mb_substr(trim($message), 0, 5000);
 
 if (!mb_check_encoding($name . $email . $message . $address, 'UTF-8')) out(400, false, $fail);
-if ($name === '' || $message === '') out(400, false, 'お名前とお問合せ内容を入力してください。');
+if ($name === '' || $message === '') out(400, false, 'お名前とお問い合わせ内容を入力してください。');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(400, false, 'メールアドレスの形を確認してください。');
 if ($email !== $email2) out(400, false, 'メールアドレスが一致していません。もう一度ご確認ください。');
 
@@ -73,7 +73,7 @@ $body = "ホームページのお問い合わせフォームから、次の内�
       . "郵便番号　　：" . ($zip !== '' ? $zip : '（なし）') . "\n"
       . "住所　　　　：" . ($address !== '' ? $address : '（なし）') . "\n"
       . "――――――――――――――――――――\n"
-      . "お問合せ内容：\n{$message}\n"
+      . "お問い合わせ内容：\n{$message}\n"
       . "――――――――――――――――――――\n\n"
       . "送信元の情報（いたずらの調べ用）\n"
       . "IP：{$ip}\n"

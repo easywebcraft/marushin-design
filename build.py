@@ -110,15 +110,15 @@ PAGES = [
     ('case.html', '施工事例', 'WORKS', True,
      '株式会社丸信が施工した解体工事の事例を、施工前・施工後の写真でご紹介します。'),
     ('flow.html', '施工の流れ', 'FLOW', True,
-     'ご相談・お見積もりから、届出、近隣へのご挨拶、解体工事、整地、工事終了のご挨拶までの流れをご説明します。'),
+     'ご相談・お見積りから、届出、近隣へのご挨拶、解体工事、整地、工事終了のご挨拶までの流れをご説明します。'),
     ('outline.html', '会社案内', 'COMPANY', True,
      '株式会社丸信の会社概要、社長あいさつ、経営方針、許可・保有資格、所在地をご案内します。'),
     ('blog.html', 'ブログ', 'BLOG', False,
      '株式会社丸信のブログです。ただいま準備中です。'),
     ('faq.html', 'よくある質問', 'FAQ', True,
-     'お見積もり、対応エリア、工事の内容、工事前後の準備や手続きなど、解体工事についてよくいただくご質問にお答えします。'),
+     'お見積り、対応エリア、工事の内容、工事前後の準備や手続きなど、解体工事についてよくいただくご質問にお答えします。'),
     ('contact.html', 'お問い合わせ', 'CONTACT', False,
-     '解体工事のご相談・お見積もりは、お電話またはお問い合わせフォームからご連絡ください。'),
+     '解体工事のご相談・お見積りは、お電話またはお問い合わせフォームからご連絡ください。'),
     ('recruit.html', '採用情報', 'RECRUIT', False,
      '株式会社丸信の採用情報です。解体作業員・重機オペレーター・ダンプドライバー・監理技術者の求人、福利厚生、社員インタビューをご紹介します。'),
     ('policy.html', 'プライバシーポリシー', 'PRIVACY POLICY', False,
@@ -533,11 +533,11 @@ def eco_block(company):
     「汚染土壌の浄化」は原稿に無いので外した。県名は company.json の許可から"""
     prefs = "・".join(sanpai_prefs(company))
     eco = [
-        ('法令に基づく施工', ['建設業法や建設リサイクル法、大気汚染防止法（石綿障害予防規則）などの関係法令を遵守し、適正な手順で工事を進めます。',
+        ('法令に基づく施工', ['建設業法や建設リサイクル法、大気汚染防止法、石綿障害予防規則などの関係法令を遵守し、適正な手順で工事を進めます。',
                          '事前の綿密な現地調査とお客様のご要望・その後の土地活用の目的に合わせた工法を選定し、必要に応じて詳細な施工計画書を作成した上で、安全かつ確実な施工を行います。']),
         ('廃棄物の適正な処分', ['現場での徹底した分別解体により、木材やコンクリート、鉄くずなどの再資源化（リサイクル）を推進し、廃棄物の削減に努めています。',
                           f'また、産業廃棄物収集運搬業の許可（{prefs}）を保有しており、マニフェスト（産業廃棄物管理票）に基づき、提携する中間処理施設・最終処分場へ適正に搬出・処理を行っています。']),
-        ('車両と重機の省エネ', ['解体工事で使用する重機やダンプ等の車両について、不要なアイドリングストップの徹底や日々の点検・整備を行い、燃費の向上と排出ガス・CO2の削減に努めています。',
+        ('車両と重機の省エネ', ['解体工事で使用する重機やダンプ等の車両について、アイドリングストップの徹底や日々の点検・整備を行い、燃費の向上と排出ガス・CO2の削減に努めています。',
                           'また、効率的な搬出計画を立てて無駄な往復を減らすなど、現場全体で環境負荷の低減に取り組んでいます。']),
     ]
     return ''.join(f'<li><span class="au-pn" aria-hidden="true">{n:02d}</span><div><h3>{t}</h3>' + ''.join(f'<p>{x}</p>' for x in ps) + '</div></li>'
@@ -647,7 +647,7 @@ def page_index():
     works_html = ''.join(work_card(w) for w in works[:3])
     # 施工の流れ（2026-11-17 松本さんのデザイン案）：10段階を4つのまとまりで。中身は施工の流れのページ（data/flow.json）のとおり
     fl = [
-        ('chat', 'ご相談・お見積もり', 'お問い合わせから、現地調査・お見積りのご説明まで。'),
+        ('chat', 'ご相談・お見積り', 'お問い合わせから、現地調査・お見積りのご説明まで。'),
         ('doc', 'ご契約・着工準備', 'ご契約、アスベスト調査、届出、近隣へのご挨拶。'),
         ('excavator', '解体工事', '着工から、廃材の分別・搬出まで。'),
         ('ground', '整地・工事完了', '整地・完了後、近隣へ改めてご挨拶。'),
@@ -999,7 +999,7 @@ def page_flow():
     }
     title = {}
     tags = {6: ['騒音対策', '振動対策', '粉塵対策', '安全対策', '環境美化対策']}
-    phases = [('ご相談・お見積もり', [1], 'flow-1'), ('ご契約・着工準備', [2, 3, 4, 5], 'flow-2'),
+    phases = [('ご相談・お見積り', [1], 'flow-1'), ('ご契約・着工準備', [2, 3, 4, 5], 'flow-2'),
               ('解体工事', [6, 7], 'flow-3'), ('整地・工事完了', [8, 9], 'flow-4')]
     nav = ''.join(f'<li><b>{n:02d}</b><span>{t}</span></li>' for n, (t, _s, _p) in enumerate(phases, 1))
     blocks = []
@@ -1072,7 +1072,7 @@ def page_faq():
 <div class="qas fq fq-all">{qs}</div>
 <div class="fq-more">
 {ic("chat", "ic fq-more-ic")}
-<div class="fq-more-tx"><p class="fq-more-h">解決しない疑問はお気軽にご相談ください</p><p>工事の内容やお見積もりについて、個別にご案内いたします。</p></div>
+<div class="fq-more-tx"><p class="fq-more-h">解決しない疑問はお気軽にご相談ください</p><p>工事の内容やお見積りについて、個別にご案内いたします。</p></div>
 <a class="tlink t-link" href="flow.html">施工の流れを見る{arw}</a>
 </div>
 </div>
@@ -1231,7 +1231,7 @@ def page_contact():
         field('fax', 'FAX番号', 'tel', False, '', ' inputmode="tel"'),
         field('zip', '郵便番号', 'text', False, '', ' autocomplete="postal-code" inputmode="numeric"'),
         field('address', '住所', 'text', False, '', ' autocomplete="street-address"'),
-        field('message', 'お問合せ内容', required=True, area=True),
+        field('message', 'お問い合わせ内容', required=True, area=True),
     ]) + ('<div class="hp-fld" aria-hidden="true"><label for="hp_url">この欄は空のままにしてください</label>'
           '<input id="hp_url" name="hp_url" type="text" tabindex="-1" autocomplete="off"></div>')
     endpoint = f' data-endpoint="{esc(FORM_ENDPOINT)}"' if connected else ''
@@ -1347,12 +1347,12 @@ def page_recruit():
     # 営業は「現在募集しておりません」（丸信さん）。押せる所は置かない
     # 営業も左の一覧に並べる（2026-11-27 松本さん）。右の枠には「現在募集しておりません」を出す。スマホでは開く欄なし
     jobs.append('''<li class="rc-job rc-off"><img src="images/recruit/eigyo.jpg" alt="" width="400" height="250" loading="lazy" decoding="async">
-<div class="rc-job-tx"><h3>営業</h3><p class="rc-desc">ゼネコンや住宅メーカー、工務店などからのご依頼で、解体工事の見積もりから施工管理までを行います。</p>
+<div class="rc-job-tx"><h3>営業</h3><p class="rc-desc">ゼネコンや住宅メーカー、工務店などからのご依頼で、解体工事の見積りから施工管理までを行います。</p>
 <p class="rc-closed">現在募集しておりません</p></div>
 <details class="rc-more"><summary>詳しい条件を見る</summary><div class="rc-pop">
 <div class="rc-pop-h" aria-hidden="true"><p class="rc-pop-n">営業</p></div>
 <p class="rc-off-msg">現在募集しておりません</p>
-<p class="rc-off-tx">ゼネコンや住宅メーカー、工務店などからのご依頼で、解体工事の見積もりから施工管理までを行います。</p></div></details></li>''')
+<p class="rc-off-tx">ゼネコンや住宅メーカー、工務店などからのご依頼で、解体工事の見積りから施工管理までを行います。</p></div></details></li>''')
     bens = [('昇給・賞与あり', '昇給 年1回・賞与 年2回'), ('社会保険完備', '厚生年金・健康保険・雇用保険・労災保険'),
             ('退職金制度あり', '勤続2年以上が対象'), ('資格取得の支援', '業務に必要な資格の取得を支援')]
     ben_html = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in bens)
