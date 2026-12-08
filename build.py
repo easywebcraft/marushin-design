@@ -830,11 +830,11 @@ def page_about():
 </section>
 
 <section class="sec au-land-sec" aria-labelledby="h-land">
-<div class="wrap au-land2">
+<div class="wrap"><div class="au-land2">
 <div><p class="cm-en" lang="en">LAND USE</p><h2 class="t-ttl" id="h-land">解体後の整備もご相談ください</h2>
 <p>解体して更地にした後の、駐車場舗装や外構整備などの手配も承っております。<br>ご希望があればお気軽にご相談ください。</p></div>
 <div class="au-land2-ph">{land_ph}</div>
-</div>
+</div></div>
 </section>
 
 {ct_band()}'''
