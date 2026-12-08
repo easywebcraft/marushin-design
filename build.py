@@ -797,12 +797,12 @@ def page_about():
 <div class="wrap">
 <p class="cm-en" lang="en">SERVICE</p><h2 class="t-ttl" id="h-svc">対応可能な工事</h2>
 <div class="au-svc">
-<div class="au-svc-l"><ul class="au-kl">{kinds_html}</ul>
-<a class="btn btn-navy cm-btn au-btn" href="price.html">料金表を見る{arw}</a></div>
+<div class="au-svc-l"><ul class="au-kl">{kinds_html}</ul></div>
 <div class="au-hand">
 <div class="au-hand-h"><p class="au-sub">手壊しによる解体</p><h3 class="t-ttl">細かな場所こそ<br>手壊しで丁寧に</h3></div>
 <div class="au-hand-b"><p>道幅が狭く重機が入れない場所や、隣接する建物に注意が必要な箇所にも対応。機械ではできない細かな部分を、人の手で丁寧に解体します。</p></div>
 </div>
+<p class="au-svc-btn"><a class="btn btn-navy cm-btn au-btn" href="price.html">料金表を見る{arw}</a></p>
 </div>
 </div>
 </section>
