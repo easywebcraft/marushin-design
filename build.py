@@ -335,6 +335,85 @@ def theme_body():
             f'<button class="tsw-btn" type="button" aria-expanded="false"><span class="tsw-dot"></span>色・表示を選ぶ</button></div>\n<script>{js}</script>\n')
 
 
+LD_BASE = 'https://www.marushin-kaitai.com'   # 構造化データの中の住所（URL）。確認用でも本番の住所を書く（確認用は noindex なので読まれない）
+
+
+def _ld_text(items):
+    """faq.json の答え（段落・箇条書き・注記・囲み）を、改行でつないだ文に"""
+    out = []
+    for it in items:
+        if isinstance(it, str):
+            out.append(it)
+        elif isinstance(it, dict):
+            for k in ('ul', 'box'):
+                out += it.get(k, [])
+            if 'note' in it:
+                out.append(it['note'])
+    return '\n'.join(out)
+
+
+def jsonld(fname):
+    """構造化データ（会社名・住所・営業時間などを、AIや検索エンジンが読める形で書いたもの）。2026-12-10 松本さん依頼。
+    全ページ：会社の情報（GeneralContractor）。トップ：サイトの情報。下層：現在位置。よくある質問：質問と答え。
+    中身は company.json と faq.json から作るので、そちらを直せばここも変わる"""
+    if fname not in PAGE:   # check.html（確認用の一覧）には付けない
+        return ''
+    c = load('company.json')
+    prof = {p['k']: p['v'] for p in c['profile']}
+    zipc, addr = prof['住所'][0].lstrip('〒'), prof['住所'][1]
+    m = re.match(r'(愛知県)(.+?市)(.+)', addr)
+    org_id = f'{LD_BASE}/#org'
+    areas = []
+    for a in c['area']:
+        for city in re.sub(r'など$', '', a['cities']).split('・'):
+            areas.append({'@type': 'City', 'name': f"{a['pref']}{city}"})
+    biz = {
+        '@type': 'GeneralContractor', '@id': org_id,
+        'name': COMPANY.replace(' ', ''), 'alternateName': '丸信',
+        'url': f'{LD_BASE}/',
+        'logo': f'{LD_BASE}/images/icon/icon-192.png',
+        'image': f'{LD_BASE}/images/ogp.jpg',
+        'description': PAGE['index.html'][4],
+        'telephone': TEL, 'faxNumber': prof['FAX'][0], 'email': FORM_TO,
+        'address': {'@type': 'PostalAddress', 'postalCode': zipc, 'addressRegion': m.group(1),
+                    'addressLocality': m.group(2), 'streetAddress': m.group(3), 'addressCountry': 'JP'},
+        'foundingDate': '2003-06-06',   # 会社案内の「平成15年6月6日」
+        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
+                                       'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                                       'opens': '09:00', 'closes': '17:00'}],   # 定休日：土日曜・祝日
+        'areaServed': areas,
+        'knowsAbout': ['解体工事', '木造住宅解体', '鉄骨造解体', '鉄筋コンクリート造解体', '手壊し解体',
+                       'アスベスト（石綿）調査・除去', '産業廃棄物収集運搬', '庭木・庭石撤去', '不用品処分'],
+        'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'credentialCategory': p['k'], 'name': v}
+                          for p in c['permits'] for v in p['v']],
+        'contactPoint': {'@type': 'ContactPoint', 'telephone': TEL, 'contactType': 'customer service',
+                         'availableLanguage': 'ja', 'areaServed': 'JP'},
+    }
+    # 代表者
+    rep = prof.get('代表取締役', [''])[0]
+    if rep:
+        biz['employee'] = {'@type': 'Person', 'name': rep.replace(' ', ''), 'jobTitle': '代表取締役'}
+    graph = [biz]
+    _f, name, _en, _h, desc = PAGE[fname]
+    path = '' if fname == 'index.html' else fname
+    graph.append({'@type': 'WebPage', '@id': f'{LD_BASE}/{path}#page', 'url': f'{LD_BASE}/{path}',
+                  'name': name if fname != 'index.html' else COMPANY.replace(' ', ''), 'description': desc,
+                  'inLanguage': 'ja', 'isPartOf': {'@id': f'{LD_BASE}/#site'}, 'about': {'@id': org_id}})
+    if fname == 'index.html':
+        graph.append({'@type': 'WebSite', '@id': f'{LD_BASE}/#site', 'url': f'{LD_BASE}/',
+                      'name': COMPANY.replace(' ', ''), 'inLanguage': 'ja', 'publisher': {'@id': org_id}})
+    else:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': f'{LD_BASE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': name, 'item': f'{LD_BASE}/{fname}'}]})
+    if fname == 'faq.html':
+        graph.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': it['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': _ld_text(it['a'])}}
+            for it in load('faq.json')['items']]})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json">' + data.replace('</', '<\\/') + '</script>\n'
+
+
 def head(fname, title, desc):
     robots = '' if RELEASE else '<meta name="robots" content="noindex,nofollow">\n'
     canonical = ''
@@ -366,7 +445,7 @@ def head(fname, title, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
-{TOP_HEAD if fname == 'index.html' else ''}{'' if (RELEASE or not SHOW_THEME) else theme_head()}</head>'''
+{jsonld(fname)}{TOP_HEAD if fname == 'index.html' else ''}{'' if (RELEASE or not SHOW_THEME) else theme_head()}</head>'''
 
 
 def header(fname):
