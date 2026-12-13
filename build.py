@@ -26,6 +26,8 @@ SRC = BASE / 'src'
 DATA = BASE / 'data'
 SITE = BASE  # GitHub Pages はリポジトリ直下を配信する。--release のときは dist/
 RELEASE = False  # 公開用の書き出し（制作中の帯・noindex・要確認の印・仮枠を外す）
+POLICY_DATE = '2026年12月'   # プライバシーポリシーの制定日（2026-12-13。新サイトの公開月）
+HTTPS_READY = False   # Xserver の無料SSLが使えるようになったら True にして ./deploy.sh --go（http→https と www なし→www の転送が効く）
 SITE_URL = ''  # 公開URL（末尾の / なし）。決まるまでは空で、canonical を出さない
 PREVIEW_URL = 'https://easywebcraft.github.io/marushin-design'  # 確認用の公開先（OGP画像の場所に使う）
 
@@ -678,14 +680,15 @@ OLD_FAQ = [
 def htaccess():
     """公開用の .htaccess。https と www の統一は、SSL が使えるようになってから「#」を外す"""
     faq = '\n'.join(f'RewriteRule ^faq/{re.escape(t)}\\.html$ /faq.html#{q} [R=301,L,NE]' for t, q in OLD_FAQ)
+    c = '' if HTTPS_READY else '# '
     return f'''# 株式会社 丸信（build.py --release が作る。直接書き換えない）
 AddDefaultCharset UTF-8
 RewriteEngine On
 
-# --- https と www の統一（無料SSLが使えるようになってから「#」を外す。www を付けない形に決めたら 2行目を書き換える） ---
-# RewriteCond %{{HTTPS}} off [OR]
-# RewriteCond %{{HTTP_HOST}} !^www\\. [NC]
-# RewriteRule ^(.*)$ https://www.marushin-kaitai.com/$1 [R=301,L]
+# --- https と www の統一（無料SSLが使えるようになったら build.py の HTTPS_READY を True に。www を付けない形に決めたら 2行目を書き換える） ---
+{c}RewriteCond %{{HTTPS}} off [OR]
+{c}RewriteCond %{{HTTP_HOST}} !^www\\. [NC]
+{c}RewriteRule ^(.*)$ https://www.marushin-kaitai.com/$1 [R=301,L]
 
 # --- 古いURLからの転送 ---
 {faq}
@@ -1371,7 +1374,7 @@ def page_policy():
 <section class="sec">
 <div class="wrap wrap-s">
 {secs}
-{'' if RELEASE else '<p class="pol-date">改定日：公開する日を入れます</p>'}
+<p class="pol-date">制定：{POLICY_DATE}</p>
 </div>
 </section>'''
 
