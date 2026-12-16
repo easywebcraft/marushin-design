@@ -29,7 +29,7 @@ fi
 
 echo "== 公開用の書き出し（${SITE_URL}）  git: ${GIT_SHA} ${GIT_MSG}"
 python3 build.py --release --site-url "${SITE_URL}" --force | sed -n '/確かめること/,$p' || true
-for f in index.html .htaccess send.php favicon.ico; do test -f "dist/$f" || { echo "dist/$f がありません"; exit 1; }; done
+for f in index.html .htaccess send.php favicon.ico sitemap.xml robots.txt; do test -f "dist/$f" || { echo "dist/$f がありません"; exit 1; }; done
 if grep -rl "公開する日を入れます\|確認用のページでは送信されません" dist --include="*.html" >/dev/null 2>&1; then
   echo "確認用の文言が残っているので止めます"; exit 1
 fi

@@ -1611,6 +1611,11 @@ def main():
         shutil.copy2(BASE / 'favicon.ico', SITE / 'favicon.ico')
         (SITE / '.htaccess').write_text(htaccess(), encoding='utf-8')   # ブラウザはサイトの一番上の favicon.ico も見に行く（2026-11-21 公開前の点検で追加）
         shutil.copy2(SRC / 'send.php', SITE / 'send.php')   # お問い合わせフォームの送信（2026-12-06）
+        if SITE_URL:   # 検索エンジン向け（2026-12-16）。ページを足したら BUILDERS に足せば自動で載る
+            urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if f == "index.html" else f}</loc></url>\n' for f in BUILDERS)
+            (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+            (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
         print(f'公開用を {SITE} に書き出しました。')
         if TODOS or FRAMES:
             print('\n公開の前に確かめることが残っています：')
