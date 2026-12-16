@@ -27,7 +27,7 @@ DATA = BASE / 'data'
 SITE = BASE  # GitHub Pages はリポジトリ直下を配信する。--release のときは dist/
 RELEASE = False  # 公開用の書き出し（制作中の帯・noindex・要確認の印・仮枠を外す）
 POLICY_DATE = '2026年12月'   # プライバシーポリシーの制定日（2026-12-13。新サイトの公開月）
-HTTPS_READY = False   # Xserver の無料SSLが使えるようになったら True にして ./deploy.sh --go（http→https と www なし→www の転送が効く）
+HTTPS_READY = True   # Xserver の無料SSLが使えるようになったら True にして ./deploy.sh --go（http→https と www なし→www の転送が効く）
 SITE_URL = ''  # 公開URL（末尾の / なし）。決まるまでは空で、canonical を出さない
 PREVIEW_URL = 'https://easywebcraft.github.io/marushin-design'  # 確認用の公開先（OGP画像の場所に使う）
 
