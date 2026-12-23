@@ -2319,3 +2319,22 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
   .au-land2 p br{display:none}
 }
 }
+
+/* 2026-12-24 丸信さん：業者選びの注意をトップへ。足した2項目は、見出しを押すと開く */
+.nt-more{margin-top:4px}
+.nt-more .nt-d+.nt-d{margin-top:12px}
+.nt-d{border:1px solid var(--line);border-radius:6px;background:var(--pale2)}
+.nt-d summary{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-height:60px;padding:12px 20px;cursor:pointer;list-style:none}
+.nt-d summary::-webkit-details-marker{display:none}
+.nt-d summary:hover{background:var(--pale)}
+.nt-d h3{font-family:var(--serif);font-weight:700;font-size:calc(18px*var(--fz2));line-height:1.5;letter-spacing:.03em}
+.nt-d[open] .qa-ic::after{transform:rotate(0)}
+.nt-b{padding:18px 20px 24px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 6px 6px}
+.nt-b>*+*{margin-top:.9em}
+.nt-ck{display:grid;gap:20px;counter-reset:nt}
+.nt-ck li{position:relative;padding-left:46px;counter-increment:nt}
+.nt-ck li::before{content:counter(nt);position:absolute;left:0;top:1px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal-d);color:#fff;font-weight:700;font-size:16px;line-height:1}
+.nt-ck h4{margin:0;font-family:var(--serif);font-weight:700;font-size:calc(17px*var(--fz2));line-height:1.7;color:var(--navy)}
+.nt-ck p{margin-top:4px}
+.nt-ck h4{text-wrap:balance;word-break:auto-phrase}
+@media (max-width:767px){.nt-d summary{padding:12px 14px}.nt-b{padding:16px 14px 20px}.nt-ck li{padding-left:40px}}

@@ -468,8 +468,7 @@ def header(fname):
         cur = ' aria-current="page"' if f == fname else ''
         drawer.append(f'<li><a href="{f}"{cur}>{PAGE[f][1]}{ic("chev")}</a></li>')
     drawer.append(f'<li><a href="recruit.html"{" aria-current=\"page\"" if fname == "recruit.html" else ""}>採用情報{ic("chev")}</a></li>')
-    draft = '' if RELEASE else ('<div class="draft"><span>制作中のページです（確認用）</span>'
-                                '<a href="check.html">確認が必要なところの一覧</a></div>\n')
+    draft = '' if RELEASE else '<div class="draft"><span>修正の確認用ページです（まだ公開されていません）</span></div>\n'
     return f'''<body>
 {SPRITE}
 <a class="skip" href="#main">本文へ移動</a>
@@ -707,6 +706,31 @@ RewriteRule ^(index\\.php)?$ /? [R=301,L]
 
 # ---------- 各ページ ----------
 
+# 業者選びの注意（2026-12-24 丸信さんの要望で「丸信について」からトップへ移し、2項目を足した）。
+# 文は丸信さんの原稿のまま。長いので、見出しを押すと開く形にしてある
+NOTE_MORE = '''<div class="nt-more">
+<details class="nt-d"><summary><h3>悪徳業者を見抜くチェックポイント</h3><span class="qa-ic" aria-hidden="true"></span></summary>
+<div class="nt-b">
+<p>見積りの金額だけで業者を決定せず、以下の点を必ずご確認ください。</p>
+<ol class="nt-ck">
+<li><h4>必要な許可・登録が明記されているか</h4><p>工事の規模にかかわらず、解体工事を行うには「建設業許可」または「解体工事業登録」のいずれかが必要です。あわせて、廃棄物を適正に運ぶための「産業廃棄物収集運搬業許可」の有無（自社で持っていない場合は委託先の許可状況）も確認しておくと安心です。</p></li>
+<li><h4>見積書の内訳が「一式」ばかりでないか</h4><p>「解体工事一式」としか書かれていない場合、後から高額な追加請求をされたり、必要な処分費が削られていたりする恐れがあります。</p></li>
+<li><h4>マニフェスト（産業廃棄物管理票）の提出を嫌がらないか</h4><p>適正な処分をしていれば当然発行する書類なので、提出は難しいことではありません。契約前に「工事が完了したらマニフェストを送ってくれますか？」と確認しましょう。提出を渋るようなら、不法投棄をする業者かもしれません。</p></li>
+</ol>
+</div></details>
+<details class="nt-d"><summary><h3>一括見積りサイトのメリット・デメリット</h3><span class="qa-ic" aria-hidden="true"></span></summary>
+<div class="nt-b">
+<p>「一括見積り無料」は本当に一番安い業者を選べるでしょうか。</p>
+<p>インターネットの一括見積りサイトは、お客様が利用する分には「無料」ですが、紹介を受けて成約した場合、解体業者側がサイト運営会社に「成約手数料」を支払う仕組みが一般的です。</p>
+<p>「成約手数料」は契約金額の12～15％程度になるケースもあり、例えば150万円の契約で、業者がサイト側に20万円以上を支払うこともあります。</p>
+<p>業者はその手数料の一部を必要経費として見積金額に上乗せすることが多く、結果としてお客様にとっては割高になってしまう可能性があります。</p>
+<p>費用を少しでも抑えたいのであれば、仲介を通さず、地元の解体業者に直接見積りを依頼するのが一番確実です。</p>
+<p>もちろん、複数の業者へ連絡する手間を省ける点や、一定の審査基準により悪徳業者に当たるリスクを減らせる点など、一括見積りサイトにも大きなメリットはあります。</p>
+<p>仕組みを理解したうえで、ご自身の状況に合わせて直接依頼と使い分けると良いでしょう。</p>
+</div></details>
+</div>'''
+
+
 def page_index():
     company, works, flow, voice, faq = load('company.json'), load('works.json'), load('flow.json'), load('voice.json'), load('faq.json')
     # 丸信の取り組み（2026-11-17 松本さんのデザイン案のとおり。文は今のサイトの3項目を言い換えたもの）
@@ -772,6 +796,14 @@ def page_index():
 <ol class="cm">{cards_html}</ol>
 <p class="center cm-more"><a class="btn btn-navy cm-btn" href="about.html">丸信について詳しく見る{ic("chev")}</a></p>
 </div>
+</section>
+
+<section class="au-note-sec nt-top" aria-labelledby="h-note">
+<div class="wrap"><div class="au-note">
+<h2 id="h-note">解体業者選びで後悔しないために</h2>
+<p>見積金額だけでなく、近隣への対応や廃棄物の処理方法も必ず確認してください。<br>「挨拶もなく工事が始まった」とトラブルになることも多々あるようです。<br>さらに、廃棄物の不法投棄によって依頼主にも罰金などが科されることがあります。<br>安さだけで選ぶと、後々大きな後悔につながる恐れがあります。<br>工事後も安心してその土地で過ごせるよう、適正な手順と丁寧な対応を行う業者を選ぶことが大切です。</p>
+{NOTE_MORE}
+</div></div>
 </section>
 
 <section class="sec wk-sec has-wm" data-wm="WORKS" aria-labelledby="h-works">
@@ -902,13 +934,6 @@ def page_about():
 <p class="cm-en" lang="en">COMPLIANCE</p><h2 class="t-ttl" id="h-eco">法令と環境への取り組み</h2>
 <ol class="au-eco">{eco_block(company)}</ol>
 </div>
-</section>
-
-<section class="au-note-sec" aria-labelledby="h-note">
-<div class="wrap"><div class="au-note">
-<h2 id="h-note">解体業者選びで後悔しないために</h2>
-<p>見積金額だけでなく、近隣への対応や廃棄物の処理方法も必ず確認してください。<br>「挨拶もなく工事が始まった」とトラブルになることも多々あるようです。<br>さらに、廃棄物の不法投棄によって依頼主にも罰金などが科されることがあります。<br>安さだけで選ぶと、後々大きな後悔につながる恐れがあります。<br>工事後も安心してその土地で過ごせるよう、適正な手順と丁寧な対応を行う業者を選ぶことが大切です。</p>
-</div></div>
 </section>
 
 <section class="sec au-land-sec" aria-labelledby="h-land">
@@ -1076,7 +1101,7 @@ def page_flow():
         5: '近隣の皆様へご挨拶し、工事の概要や作業工程を丁寧にご説明します。',
         6: '現場の作業環境や状況に合わせて、万全の対策で施工します。',
         7: '廃材を分別して中間処理施設へ搬出します。マニフェスト伝票で処理を記録し、不法投棄を防ぎます。',
-        8: '地盤面を平らに整地します。ご要望により砕石を敷いて転圧します。完了後に現場をご確認いただきます。',
+        8: '地盤面を平らに整地します。<br>別料金になりますが、砕石敷き、防草シート張りも承ります。<br>全ての作業が完了したら、施主様に現地をご確認いただきます。',
         9: 'ご協力への感謝をお伝えするとともに、ご迷惑がなかったかを確認します。',
     }
     title = {}
