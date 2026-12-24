@@ -644,7 +644,7 @@ def kinds_list():
         for k, t in KINDS)
 
 
-# 施工事例の分類（2026-12-24 丸信さんの要望）。works.json の cat の番号。並びは住宅を先に、トップは先頭の3件
+# 施工事例の分類（2026-12-24 丸信さんの要望）。works.json の cat の番号。並びは住宅を先に。トップに出すのは "top": true の3件（分類から1件ずつ）
 WORK_CATS = {1: '住宅解体', 2: '大型建築物解体', 3: 'その他撤去解体'}
 
 
@@ -755,7 +755,7 @@ def page_index():
                          f'<div class="cm-bd"><span class="cm-n" aria-hidden="true">{n:02d}</span>'
                          f'<h3>{t}</h3>' + ''.join(f'<p>{x}</p>' for x in ps) + '</div></li>'
                          for n, (t, ps) in enumerate(cards, 1))
-    works_html = ''.join(work_card(w) for w in works[:3])
+    works_html = ''.join(work_card(w) for w in works if w.get('top'))
     # 施工の流れ（2026-11-17 松本さんのデザイン案）：10段階を4つのまとまりで。中身は施工の流れのページ（data/flow.json）のとおり
     fl = [
         ('chat', 'ご相談・お見積り', 'お問い合わせから、現地調査・お見積りのご説明まで。'),
