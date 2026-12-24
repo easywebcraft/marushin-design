@@ -369,8 +369,8 @@
   if (!('IntersectionObserver' in window)) return;
   var hint = function (box) {
     if (still.matches) return;
-    // 50% → 30% → 70% → 50%（約1.6秒）。途中で触られたらやめる
-    var keys = [[0, 50], [450, 30], [1150, 70], [1600, 50]], t0 = null;
+    // 50% → 44% → 50%（約2.8秒）。小さくゆっくり1回だけ。途中で触られたらやめる（2026-12-24 松本さん「もっと静かに」。前は 30%→70% を1.6秒）
+    var keys = [[0, 50], [1300, 44], [2800, 50]], t0 = null;
     box.hint = true;
     var step = function (t) {
       if (!box.hint) return;
@@ -378,7 +378,7 @@
       var e = t - t0, i = 1;
       while (i < keys.length - 1 && e > keys[i][0]) i++;
       var a = keys[i - 1], b = keys[i], k = Math.min(1, (e - a[0]) / (b[0] - a[0]));
-      k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      k = (1 - Math.cos(Math.PI * k)) / 2;
       box.style.setProperty('--pos', (a[1] + (b[1] - a[1]) * k) + '%');
       if (e < keys[keys.length - 1][0]) requestAnimationFrame(step); else box.hint = false;
     };
