@@ -644,6 +644,10 @@ def kinds_list():
         for k, t in KINDS)
 
 
+# 施工事例の分類（2026-12-24 丸信さんの要望）。works.json の cat の番号。並びは住宅を先に、トップは先頭の3件
+WORK_CATS = {1: '住宅解体', 2: '大型建築物解体', 3: 'その他撤去解体'}
+
+
 def work_card(w, h='h3', lazy=True, cmp=False):
     """施工事例の1件（トップと施工事例のページで共通）。
     cmp=True（施工事例のページ）：施工前と施工後を同じ大きさで重ね、つまみを左右に動かして見比べる（.wk-rng・.wk-hdl。2026-11-21 松本さん
@@ -656,12 +660,13 @@ def work_card(w, h='h3', lazy=True, cmp=False):
     name = esc(w['name']) if w['name'].endswith('工事') else f'{esc(w["name"])} 解体工事'   # 「店舗内装撤去工事」に「解体工事」を重ねない
     if w['name'].endswith('工事') and len(w['name']) > 6:   # 長いひとつながりの名前は「店舗内装／撤去工事」で折り返す（最後の1文字だけ落ちないように。2026-11-21）
         name = f'{esc(w["name"][:-4])}<wbr>{esc(w["name"][-4:])}'
-    return (f'<li><div class="wk-ph">'
+    cat = f'<p class="wk-cat">{WORK_CATS[w["cat"]]}</p>' if cmp else ''   # 分類の札は施工事例のページだけ
+    return (f'<li{f" data-cat=\"{w["cat"]}\"" if cmp else ""}><div class="wk-ph">'
             f'<figure class="wk-bf"><img src="images/case/{w["id"]}-before.jpg" alt="施工前の写真：{title}" width="1448" height="976"{lz}><figcaption>施工前</figcaption></figure>'
             f'<figure class="wk-af"><img src="images/case/{w["id"]}-after.jpg" alt="施工後の写真：{title}" width="1448" height="976"{lz}><figcaption class="after">施工後</figcaption></figure>'
             + (f'<input class="wk-rng" type="range" min="0" max="100" value="50" aria-label="施工前と施工後を見比べる：{title}">'
                f'<span class="wk-hdl" aria-hidden="true"></span>' if cmp else '') +
-            f'</div><div class="wk-info"><p class="wk-meta">{meta}</p><{h} class="wk-ttl">{name}</{h}>{note}</div></li>')
+            f'</div><div class="wk-info">{cat}<p class="wk-meta">{meta}</p><{h} class="wk-ttl">{name}</{h}>{note}</div></li>')
 
 
 # 古いURL（今のサイト）から新しいページへの転送。公開用の .htaccess に書く（README の「古いURLからの転送」と同じ。2026-11-21）
@@ -1074,11 +1079,15 @@ def page_case():
     写真は丸信さんの事例写真（01〜03は届いた大きい写真、04は今のサイトの小さい写真）。見出しは句読点なし。"""
     works = load('works.json')
     items = [work_card(w, 'h2', lazy=n > 2, cmp=True) for n, w in enumerate(works, 1)]
+    # 絞り込みのボタン。JS が使えないときは出さず、全部の事例をそのまま並べる
+    tabs = f'<button type="button" data-cat="" aria-pressed="true">すべて<span>{len(works)}件</span></button>' + ''.join(
+        f'<button type="button" data-cat="{k}" aria-pressed="false">{v}<span>{sum(w["cat"] == k for w in works)}件</span></button>' for k, v in WORK_CATS.items())
     return f'''{page_head('case.html')}
 <section class="sec cs-sec has-wm" data-wm="WORKS" aria-labelledby="h-cs">
 <div class="wrap">
 <div class="cs-head"><div><p class="cm-en" lang="en">OUR WORKS</p><p class="t-ttl cs-catch" id="h-cs">一つひとつの現場に誠実に</p></div>
 <p class="cs-lead">株式会社丸信にて施工を行いました事例をご紹介します。<br>工事完了後の隣家外壁補修工事や駐車場整備工事など、<br>お客様のニーズに幅広くお応えしております。</p></div>
+<div class="cs-tabs" role="group" aria-label="施工事例を種類で絞り込む" hidden>{tabs}</div>
 <ol class="wk cs-wk">{''.join(items)}</ol>
 <p class="cs-more">※順次、施工事例を追加予定をしております。</p>
 </div>

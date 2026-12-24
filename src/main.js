@@ -479,3 +479,19 @@
   window.addEventListener('resize', check);
   check();
 })();
+
+/* 施工事例のページ：種類で絞り込むボタン（2026-12-24 丸信さんの要望）。押した種類の事例だけを出す */
+(function () {
+  var tabs = document.querySelector('.cs-tabs');
+  if (!tabs) return;
+  var btns = Array.prototype.slice.call(tabs.querySelectorAll('button'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.cs-wk>li'));
+  tabs.hidden = false;
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var c = b.getAttribute('data-cat');
+    items.forEach(function (li) { li.hidden = !!c && li.getAttribute('data-cat') !== c; });
+  });
+})();

@@ -2338,3 +2338,14 @@ main:has(.rc-about) .ph-au .ph-in{padding:34px var(--gut) 36px}
 .nt-ck p{margin-top:4px}
 .nt-ck h4{text-wrap:balance;word-break:auto-phrase}
 @media (max-width:767px){.nt-d summary{padding:12px 14px}.nt-b{padding:16px 14px 20px}.nt-ck li{padding-left:40px}}
+
+/* 2026-12-24 施工事例の分類：絞り込みのボタンと、事例ごとの分類の札 */
+.cs-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.cs-tabs[hidden],:root .wk.cs-wk>li[hidden]{display:none}
+.cs-tabs button{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;min-height:50px;padding:11px 24px;border:1.5px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:calc(16px*var(--fz2));line-height:1.6;letter-spacing:.03em;cursor:pointer}
+.cs-tabs span{font-size:.8em;opacity:.8}
+.cs-tabs button:hover{background:var(--pale)}
+.cs-tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cs-tabs button:focus-visible{outline:3px solid var(--teal-d);outline-offset:3px}
+.wk-cat{display:inline-block;margin:6px 0 4px;padding:1px 12px;border:1px solid var(--teal-d);border-radius:2px;color:var(--teal-dd);font-size:calc(13px*var(--fz));font-weight:700;letter-spacing:.05em}
+@media (max-width:767px){.cs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}.cs-tabs button{padding:8px 4px;flex-direction:column;align-items:center;gap:0;font-size:calc(15px*var(--fz2))}}
