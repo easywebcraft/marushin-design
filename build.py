@@ -1446,13 +1446,14 @@ def page_recruit():
     for name, src, w, h, desc, pays, tags in JOBS:
         nw = lambda t: '〜'.join(f'<span class="nw">{esc(x)}</span>' for x in t.split('〜'))   # 金額の途中で折り返さない
         pay = ''.join(f'<p class="rc-pay"><b>{nw(a)}</b>{f"<small>{esc(b)}</small>" if b else ""}</p>' for a, b, _j in pays)
-        # 詳しい条件はページの中で開き、応募だけ AirWORK の求人ページへ（2026-11-26 松本さん「3で」）。
+        # 詳しい条件はページの中で開き、応募だけ AirWORK へ（2026-11-26 松本さん「3で」）。
+        # 2026-12-25 求人ページを通らず、応募フォーム（…/create/）を直接開く（丸信さんの「文字が小さい・案内文が意味不明」から。確認用）
         # パソコンでは左に職種の一覧・右に詳しい条件。カーソルを合わせた職種の条件に切り替わる（2026-11-27 松本さん。main.js の rc-job）
         rows = ''.join(f'<div><dt>{esc(k)}</dt><dd>{"<br>".join(esc(x) for x in v)}</dd></div>' for k, v in JOB_COND[name])
         btn = ''.join(
-            f'<a class="btn rc-btn" href="{RECRUIT_URL}/{j}/" target="_blank" rel="noopener">'
+            f'<a class="btn rc-btn" href="{RECRUIT_URL}/{j}/create/" target="_blank" rel="noopener">'
             f'<svg class="rc-btn-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-            f'<span>{"この仕事に応募する" if len(pays) == 1 else esc(a.split(" ")[0]) + "の仕事に応募する"}</span><span class="rc-btn-ar" aria-hidden="true">→</span><span class="vh">（採用サイト・Airワークが開きます）</span></a>'
+            f'<span>{"この仕事に応募する" if len(pays) == 1 else esc(a.split(" ")[0]) + "の仕事に応募する"}</span><span class="rc-btn-ar" aria-hidden="true">→</span><span class="vh">（Airワークの応募フォームが開きます）</span></a>'
             for a, _b, j in pays)
         jobs.append(f'''<li class="rc-job"><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">
 <div class="rc-job-tx"><h3>{esc(name)}</h3><p class="rc-desc">{esc(desc)}</p>{pay}
