@@ -1002,6 +1002,7 @@ def page_jigyo():
 def page_price():
     """料金案内。2026-11-17 松本さんのデザイン案の構成に（丸信について・トップと同じ見せ方）。
     2026-11-26 丸信さんの正式版：金額はそのまま。注意書き3行を表の上に・「税別」の表記はなし・生活ゴミの無料に但し書き。
+    2026-12-25 丸信さん：6〜10の項目名の頭に「解体工事に伴う」を付け、無料の下の但し書きは削除。
     金額と単位は data/price.json（今のサイトの料金表）のまま。デザイン案の数字は使わない（庭木・庭石の単位がデザイン案と違う）。"""
     price = load('price.json')
     chev = ic('chev')
@@ -1035,11 +1036,10 @@ def page_price():
         + '</tbody></table></li>' for st in price['structures'])
     rows, n = [], 0
     for o in price['others']:
+        name = esc(o['name']).replace('（', '<span class="pr-par">（').replace('）', '）</span>')   # かっこの中を途中で折らない
         for what, cost in o['rows']:
             n += 1
-            # 生活ゴミの無料は解体工事に伴う処分だけ（2026-11-26 丸信さんの正式版）
-            only = '<span class="pr-only">（但し、解体工事に伴う処分に限る）</span>' if cost == '無料' else ''
-            rows.append(f'<tr><td class="pr-no">{n}.</td><th scope="row">{esc(o["name"])}</th><td>{esc(what) or "―"}</td><td class="num">{cost_html(cost)}{only}</td></tr>')
+            rows.append(f'<tr><td class="pr-no">{n}.</td><th scope="row">{name}</th><td>{esc(what) or "―"}</td><td class="num">{cost_html(cost)}</td></tr>')
     return f'''{page_head('price.html')}
 <section class="sec pr-intro">
 <div class="wrap">
